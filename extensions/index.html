@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D-IV Manajemen Perkantoran Digital - UNAIR</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#0B2447',royal:'#19376D',gold:'#F59E0B',mist:'#F8FAFC'}}}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0"></script>
+<style>
+[x-cloak]{display:none!important}html{scroll-behavior:smooth}body{background:#F8FAFC;color:#0f172a;font-family:'Segoe UI',system-ui,sans-serif}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 4px 18px rgba(11,36,71,.06);transition:box-shadow .25s,border-color .25s}
+.card:hover{box-shadow:0 10px 28px rgba(11,36,71,.12)}
+.badge{display:inline-block;font-size:.7rem;padding:.1rem .55rem;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:.75rem;font-weight:600;transition:.2s}
+.pill{padding:.45rem .95rem;border-radius:999px;font-size:.9rem;border:1px solid #cbd5e1;background:#fff;transition:.2s}
+.pill.on{background:#0B2447;color:#fff;border-color:#0B2447}
+:focus-visible{outline:2px solid #F59E0B;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body x-data="app()" x-init="init()" x-cloak>
+
+<!-- NAVBAR -->
+<header class="sticky top-0 z-40 bg-navy text-white shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="font-bold leading-tight"><span class="text-gold">D4 MPD</span> <span class="hidden sm:inline text-sm font-normal text-slate-200">UNAIR</span></a>
+    <nav class="hidden lg:flex gap-5 text-sm">
+      <template x-for="n in nav" :key="n"><a :href="'#'+n" class="hover:text-gold" x-text="t('n_'+n)"></a></template>
+    </nav>
+    <div class="flex items-center gap-2">
+      <div class="flex rounded-lg overflow-hidden border border-white/30 text-sm" role="group" aria-label="Language">
+        <button @click="lang='id'" :class="lang=='id'?'bg-gold text-navy font-bold':''" class="px-3 py-1">ID</button>
+        <button @click="lang='en'" :class="lang=='en'?'bg-gold text-navy font-bold':''" class="px-3 py-1">EN</button>
+      </div>
+      <button class="lg:hidden p-2" @click="menu=!menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+    </div>
+  </div>
+  <nav x-show="menu" class="lg:hidden bg-royal px-4 py-3 grid grid-cols-2 gap-2 text-sm">
+    <template x-for="n in nav" :key="n"><a :href="'#'+n" @click="menu=false" class="py-1" x-text="t('n_'+n)"></a></template>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="bg-gradient-to-br from-navy via-royal to-royal text-white">
+  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="text-gold font-semibold mb-3" x-text="t('faculty')"></p>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight" x-text="t('heroH')"></h1>
+      <p class="mt-5 text-slate-200 max-w-xl" x-text="t('heroS')"></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#kurikulum" class="btn bg-gold text-navy hover:brightness-110"><i data-lucide="book-open"></i><span x-text="t('cta1')"></span></a>
+        <a href="#daftar" class="btn border border-white/60 hover:bg-white/10"><i data-lucide="clipboard-check"></i><span x-text="t('cta2')"></span></a>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-2 text-sm">
+        <template x-for="h in ['h1','h2','h3']"><li class="px-3 py-1 rounded-full bg-white/10 border border-white/20" x-text="t(h)"></li></template>
+      </ul>
+    </div>
+    <div class="hidden md:block" aria-hidden="true">
+      <div class="rounded-2xl bg-white/10 border border-white/20 p-6 backdrop-blur">
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <template x-for="i in ['file-text','calendar-check','bar-chart-3','mail','folder-lock','users']"><div class="rounded-xl bg-white/10 py-6 flex justify-center"><i :data-lucide="i" class="w-8 h-8 text-gold"></i></div></template>
+        </div>
+        <div class="mt-4 h-2 rounded bg-white/20"><div class="h-2 w-2/3 rounded bg-gold"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOADING / ERROR -->
+<div x-show="loading" class="text-center py-10 text-slate-500" x-text="t('loading')"></div>
+<div x-show="err" class="max-w-xl mx-auto my-10 p-4 rounded-xl bg-red-50 text-red-700 text-center" x-text="t('err')"></div>
+
+<!-- PROFIL -->
+<section id="profil" class="max-w-6xl mx-auto px-4 py-14">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_profil')"></h2>
+  <div class="mt-6 flex flex-wrap gap-2">
+    <template x-for="p in d.Profil" :key="p.Kunci"><button class="pill" :class="tab==p.Kunci&&'on'" @click="tab=p.Kunci" x-text="f(p,'Judul')"></button></template>
+  </div>
+  <template x-for="p in d.Profil" :key="p.Kunci">
+    <div x-show="tab==p.Kunci" class="card mt-5 p-6 md:p-8">
+      <h3 class="text-xl font-semibold text-navy" x-text="f(p,'Judul')"></h3>
+      <template x-if="String(f(p,'Isi')).includes('|')"><ul class="mt-4 space-y-3 max-w-3xl"><template x-for="li in String(f(p,'Isi')).split('|')"><li class="flex gap-3"><i data-lucide="check-circle-2" class="text-gold shrink-0"></i><span x-text="li"></span></li></template></ul></template>
+      <template x-if="!String(f(p,'Isi')).includes('|')"><p class="mt-4 max-w-3xl leading-relaxed" x-text="f(p,'Isi')"></p></template>
+    </div>
+  </template>
+  <p class="mt-3 text-xs text-slate-500" x-text="t('verify')"></p>
+</section>
+
+<!-- KURIKULUM -->
+<section id="kurikulum" class="bg-white border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kurikulum')"></h2><span class="badge" x-text="t('ill')"></span></div>
+    <div class="mt-6 flex flex-wrap gap-2">
+      <template x-for="s in 8" :key="s"><button class="pill" :class="sem==s&&'on'" @click="sem=s" x-text="t('sem')+' '+s"></button></template>
+    </div>
+    <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <template x-for="c in courses()" :key="c.Matkul_ID">
+        <div class="card p-5">
+          <span class="text-xs px-2 py-0.5 rounded-full" :class="catCls[c.Kode]" x-text="f(c,'Kategori')"></span>
+          <h3 class="mt-3 font-semibold text-navy" x-text="f(c,'Matkul')"></h3>
+          <p class="mt-2 text-sm text-slate-600"><span x-text="c.SKS"></span> <span x-text="t('sks')"></span></p>
+        </div>
+      </template>
+    </div>
+    <p class="mt-4 text-sm font-semibold text-royal"><span x-text="t('total')"></span>: <span x-text="totalSks()"></span> <span x-text="t('sks')"></span> <span class="font-normal text-slate-500" x-text="t('sample')"></span></p>
+
+    <!-- Learning Journey -->
+    <div class="mt-14">
+      <div class="flex flex-wrap items-center gap-3"><h3 class="text-xl font-bold text-navy" x-text="t('journey')"></h3><span class="badge" x-text="t('ill')"></span></div>
+      <div class="mt-6 relative">
+        <div class="absolute left-0 right-0 top-6 h-1 bg-slate-200 hidden md:block"></div>
+        <div class="absolute left-0 top-6 h-1 bg-gold hidden md:block transition-all duration-500" :style="'width:'+(jy.length>1?step/(jy.length-1)*100:0)+'%'"></div>
+        <ol class="relative grid md:grid-cols-5 gap-3">
+          <template x-for="(j,i) in jy" :key="i">
+            <li><button class="w-full text-left md:text-center" @click="step=i">
+              <span class="w-12 h-12 rounded-full flex items-center justify-center border-2 md:mx-auto mb-2 transition" :class="i<=step?'bg-gold border-gold text-navy':'bg-white border-slate-300 text-slate-400'"><i :data-lucide="j.Ikon"></i></span>
+              <span class="text-sm font-semibold" :class="i==step?'text-navy':'text-slate-500'" x-text="f(j,'Judul')"></span>
+            </button></li>
+          </template>
+        </ol>
+      </div>
+      <div class="card mt-6 p-6" x-show="jy.length"><p x-text="jy[step] ? f(jy[step],'Isi') : ''"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KARIER -->
+<section id="karier" class="max-w-6xl mx-auto px-4 py-14">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_karier')"></h2>
+  <p class="mt-2 text-slate-600" x-text="t('careerHint')"></p>
+  <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <template x-for="(k,i) in d.Karier" :key="k.Judul">
+      <button class="card p-5 text-left" :class="job===i&&'border-gold'" @click="job=(job===i?null:i)">
+        <span class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center"><i :data-lucide="k.Ikon"></i></span>
+        <h3 class="mt-3 font-semibold text-navy" x-text="k.Judul"></h3>
+        <div x-show="job===i" class="mt-3 text-sm">
+          <p class="text-slate-600" x-text="f(k,'Deskripsi')"></p>
+          <div class="mt-3 flex flex-wrap gap-1"><template x-for="c in String(f(k,'Kompetensi')).split(',')"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-royal text-xs" x-text="c.trim()"></span></template></div>
+        </div>
+      </button>
+    </template>
+  </div>
+</section>
+
+<!-- FASILITAS -->
+<section id="fasilitas" class="bg-white border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_fasilitas')"></h2>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <template x-for="x in d.Fasilitas" :key="x.Nama_EN">
+        <div class="card overflow-hidden">
+          <div class="h-32 bg-gradient-to-br from-royal to-navy flex items-center justify-center bg-cover bg-center" :style="x.Gambar?'background-image:url('+x.Gambar+')':''"><i :data-lucide="x.Ikon" class="w-10 h-10 text-gold" x-show="!x.Gambar"></i></div>
+          <div class="p-4"><span class="badge" x-text="t('ill')"></span><h3 class="mt-2 font-semibold text-navy" x-text="f(x,'Nama')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(x,'Deskripsi')"></p></div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- KEGIATAN -->
+<section id="kegiatan" class="max-w-6xl mx-auto px-4 py-14">
+  <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kegiatan')"></h2><span class="badge" x-text="t('ill')"></span></div>
+  <div class="mt-6 grid md:grid-cols-3 gap-4">
+    <template x-for="a in d.Aktivitas.filter(x=>x.Tipe=='Kegiatan')" :key="a.Judul_EN">
+      <div class="card p-5"><i :data-lucide="a.Ikon" class="text-gold"></i><h3 class="mt-2 font-semibold text-navy" x-text="f(a,'Judul')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(a,'Isi')"></p></div>
+    </template>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni" class="bg-navy text-white">
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold" x-text="t('n_testimoni')"></h2><span class="badge" x-text="t('ill')"></span></div>
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <template x-for="x in d.Testimoni" :key="x.Nama">
+        <figure class="rounded-2xl bg-white/10 border border-white/20 p-5"><blockquote x-text="f(x,'Kutipan')"></blockquote><figcaption class="mt-3 text-sm text-gold" x-text="x.Nama+' - '+f(x,'Peran')"></figcaption></figure>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="max-w-3xl mx-auto px-4 py-14">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_faq')"></h2>
+  <div class="mt-6 space-y-3">
+    <template x-for="(q,i) in d.FAQ" :key="i">
+      <div class="card">
+        <button class="w-full flex justify-between gap-3 p-4 text-left font-semibold text-navy" @click="faq=(faq===i?null:i)" :aria-expanded="faq===i"><span x-text="f(q,'Q')"></span><span class="text-gold font-bold" x-text="faq===i?'-':'+'"></span></button>
+        <p x-show="faq===i" class="px-4 pb-4 text-slate-600" x-text="f(q,'A')"></p>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- PENDAFTARAN -->
+<section id="daftar" class="bg-white border-y border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-14">
+    <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_daftar')"></h2>
+    <ol class="mt-6 grid md:grid-cols-4 gap-4">
+      <template x-for="s in d.Pendaftaran" :key="s.Urutan">
+        <li class="card p-5"><span class="w-8 h-8 rounded-full bg-gold text-navy font-bold flex items-center justify-center" x-text="s.Urutan"></span><h3 class="mt-3 font-semibold text-navy" x-text="f(s,'Langkah')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(s,'Detail')"></p></li>
+      </template>
+    </ol>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak" class="max-w-3xl mx-auto px-4 py-14">
+  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kontak')"></h2>
+  <p class="mt-2 text-slate-600" x-text="t('contactHint')"></p>
+  <div class="card mt-6 p-6" x-show="!sent">
+    <div class="grid sm:grid-cols-2 gap-4">
+      <label class="text-sm">* <span x-text="t('fName')"></span><input x-model="form.nama" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" autocomplete="name"></label>
+      <label class="text-sm">* Email<input x-model="form.email" type="email" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" autocomplete="email"></label>
+      <label class="text-sm"><span x-text="t('fPhone')"></span><input x-model="form.telepon" type="tel" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+      <label class="text-sm"><span x-text="t('fSchool')"></span><input x-model="form.asal" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
+      <label class="text-sm sm:col-span-2"><span x-text="t('fRole')"></span>
+        <select x-model="form.peran" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
+          <template x-for="r in ['r1','r2','r3','r4']"><option :value="t(r)" x-text="t(r)"></option></template>
+        </select></label>
+      <label class="text-sm sm:col-span-2">* <span x-text="t('fMsg')"></span><textarea x-model="form.pesan" rows="4" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></label>
+    </div>
+    <p class="mt-3 text-sm text-red-600" x-show="formErr" x-text="formErr"></p>
+    <button @click="send()" :disabled="sending" class="btn mt-4 bg-navy text-white hover:bg-royal disabled:opacity-60"><i data-lucide="send"></i><span x-text="sending?t('sending'):t('send')"></span></button>
+  </div>
+  <div class="card mt-6 p-6 text-center" x-show="sent"><i data-lucide="check-circle-2" class="mx-auto w-10 h-10 text-gold"></i><p class="mt-2 font-semibold text-navy" x-text="t('thanks')"></p></div>
+</section>
+</main>
+
+<footer class="bg-navy text-slate-300 text-sm">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <p class="font-semibold text-white" x-text="t('footer')"></p>
+    <p class="mt-2" x-text="t('disclaimer')"></p>
+  </div>
+</footer>
+
+<script>
+function app(){return{
+  lang:'id',menu:false,tab:'overview',sem:1,step:0,job:null,faq:null,loading:true,err:false,sent:false,sending:false,formErr:'',
+  nav:['profil','kurikulum','karier','fasilitas','kegiatan','testimoni','faq','daftar','kontak'],
+  catCls:{D:'bg-blue-100 text-blue-800',T:'bg-indigo-100 text-indigo-800',P:'bg-amber-100 text-amber-800',M:'bg-emerald-100 text-emerald-800'},
+  d:{Profil:[],Kurikulum:[],Karier:[],Fasilitas:[],Aktivitas:[],Testimoni:[],FAQ:[],Pendaftaran:[]},
+  form:{nama:'',email:'',telepon:'',asal:'',peran:'',pesan:''},
+  T:{
+   id:{n_profil:'Profil',n_kurikulum:'Kurikulum',n_karier:'Karier',n_fasilitas:'Fasilitas',n_kegiatan:'Kegiatan',n_testimoni:'Cerita Mahasiswa',n_faq:'FAQ',n_daftar:'Info Pendaftaran',n_kontak:'Hubungi Kami',
+    faculty:'Fakultas Vokasi, Universitas Airlangga',heroH:'Kuasai kantor digital. Siap kerja dari praktik nyata.',heroS:'Untuk siswa SMA/SMK, orang tua, dan guru BK: kenali program D-IV Manajemen Perkantoran Digital yang belajar lewat praktik, magang industri, dan proyek akhir terapan.',
+    cta1:'Jelajahi Kurikulum',cta2:'Info Pendaftaran',h1:'Dominan praktik',h2:'Magang industri',h3:'Proyek akhir terapan',
+    ill:'Konsep / Ilustrasi',sem:'Semester',sks:'SKS',total:'Total SKS contoh semester ini',sample:'(daftar mata kuliah contoh)',journey:'Perjalanan Belajar',
+    careerHint:'Ketuk kartu untuk melihat deskripsi dan kompetensi.',loading:'Memuat data...',err:'Data belum bisa dimuat. Pastikan setupDatabase() sudah dijalankan dan halaman dibuka lewat Web App.',
+    verify:'Teks profil adalah draf; ganti dengan naskah resmi program studi di Spreadsheet.',contactHint:'Tanyakan apa saja tentang program studi ini.',
+    fName:'Nama',fPhone:'Telepon',fSchool:'Asal sekolah',fRole:'Saya adalah',fMsg:'Pesan',r1:'Siswa SMA/SMK',r2:'Orang tua',r3:'Guru BK',r4:'Lainnya',
+    send:'Kirim pesan',sending:'Mengirim...',thanks:'Terima kasih! Pesan Anda sudah kami terima.',formBad:'Isi nama, email yang valid, dan pesan.',formFail:'Pesan gagal terkirim. Coba lagi.',
+    footer:'D-IV Manajemen Perkantoran Digital - Fakultas Vokasi, Universitas Airlangga',disclaimer:'Situs ini bersifat informatif. Bagian berlabel "Konsep / Ilustrasi" bukan klaim resmi. Jadwal, biaya, dan akreditasi mengikuti informasi resmi UNAIR.'},
+   en:{n_profil:'Program',n_kurikulum:'Curriculum',n_karier:'Careers',n_fasilitas:'Facilities',n_kegiatan:'Activities',n_testimoni:'Student Stories',n_faq:'FAQ',n_daftar:'Admissions',n_kontak:'Contact Us',
+    faculty:'Faculty of Vocational Studies, Universitas Airlangga',heroH:'Master the digital office. Be job-ready through real practice.',heroS:'For high school and vocational students, parents, and counselors: discover the D-IV Digital Office Management program, built on practice, industry internship, and an applied final project.',
+    cta1:'Explore Curriculum',cta2:'Admission Info',h1:'Practice-dominant',h2:'Industry internship',h3:'Applied final project',
+    ill:'Concept / Illustration',sem:'Semester',sks:'credits',total:'Sample credits this semester',sample:'(sample course list)',journey:'Learning Journey',
+    careerHint:'Tap a card to see its description and competencies.',loading:'Loading data...',err:'Data could not be loaded. Make sure setupDatabase() has been run and the page is opened as a Web App.',
+    verify:'Program text is a draft; replace it with the official text in the Spreadsheet.',contactHint:'Ask us anything about this program.',
+    fName:'Name',fPhone:'Phone',fSchool:'School',fRole:'I am a',fMsg:'Message',r1:'High school / vocational student',r2:'Parent',r3:'School counselor',r4:'Other',
+    send:'Send message',sending:'Sending...',thanks:'Thank you! We have received your message.',formBad:'Enter your name, a valid email, and a message.',formFail:'Message not sent. Please try again.',
+    footer:'D-IV Digital Office Management - Faculty of Vocational Studies, Universitas Airlangga',disclaimer:'This site is informational. Items labeled "Concept / Illustration" are not official claims. Schedules, fees, and accreditation follow official UNAIR information.'}
+  },
+  t(k){return this.T[this.lang][k]||k},
+  f(o,k){const v=o[k+'_'+this.lang];return v!==undefined?v:o[k]},
+  courses(){return this.d.Kurikulum.filter(c=>c.Semester==this.sem)},
+  totalSks(){return this.courses().reduce((a,c)=>a+Number(c.SKS||0),0)},
+  get jy(){return this.d.Aktivitas.filter(a=>a.Tipe=='Journey').sort((a,b)=>a.Urutan-b.Urutan)},
+  init(){
+    this.form.peran=this.t('r1');
+    this.$watch('lang',()=>{document.documentElement.lang=this.lang;this.form.peran=this.t('r1')});
+    let w;new MutationObserver(()=>{clearTimeout(w);w=setTimeout(()=>window.lucide&&lucide.createIcons(),60)}).observe(document.body,{childList:true,subtree:true});
+    if(typeof google==='undefined'||!google.script){this.err=true;this.loading=false;return}
+    google.script.run.withSuccessHandler(r=>{this.d=r;this.loading=false}).withFailureHandler(()=>{this.err=true;this.loading=false}).getAllWebsiteData();
+  },
+  send(){
+    const f=this.form;this.formErr='';
+    if(!f.nama.trim()||!/^\S+@\S+\.\S+$/.test(f.email.trim())||!f.pesan.trim()){this.formErr=this.t('formBad');return}
+    this.sending=true;
+    google.script.run.withSuccessHandler(r=>{this.sending=false;if(r&&r.ok){this.sent=true}else{this.formErr=this.t('formFail')}}).withFailureHandler(()=>{this.sending=false;this.formErr=this.t('formFail')}).submitInquiry(Object.assign({},f));
+  }
+}}
+</script>
+</body>
+</html>
