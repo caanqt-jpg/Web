@@ -347,19 +347,160 @@ function getAllWebsiteData() {
     return res;
   }, errors, 'Aktivitas');
 
-  // 6. FAQ
+  // 6. FAQ (PERBAIKAN)
   const FAQ = safeSection_(() => {
-    const faqData = readSheetSmart_(ss, ['Pertanyaan yang Sering Diajukan', 'FAQ', 'Tanya Jawab', 'Pertanyaan', 'Questions'], ignoredSheets);
+    const parseFaqSheet_ = (sheet) => {
+      if (!sheet) return { sheetName: '', headers: [], rows: [] };
+      const values = sheet.getDataRange().getDisplayValues();
+      if (values.length < 2) return { sheetName: sheet.getName(), headers: [], rows: [] };
+
+      let headerIdx = -1;
+      const maxScan = Math.min(values.length - 1, 10);
+      for (let i = 0; i < maxScan; i++) {
+        const normRow = values[i].map(v => normalizeKey_(v));
+        const hasFaqHeader = normRow.some(h =>
+          /^(q|a|q_id|q_in|q_en|a_id|a_in|a_en)$/.test(h) ||
+          /(pertanyaan|jawaban|question|answer|tanya|jawab|faq)/.test(h)
+        );
+        if (hasFaqHeader) {
+          headerIdx = i;
+          break;
+        }
+      }
+      if (headerIdx === -1) {
+        for (let i = 0; i < maxScan; i++) {
+          const nonEmpty = values[i].filter(v => String(v || '').trim() !== '').length;
+          if (nonEmpty >= 2) {
+            headerIdx = i;
+            break;
+          }
+        }
+      }
+      if (headerIdx === -1) headerIdx = 0;
+
+      const rawHeaders = values[headerIdx].map(h => String(h || '').trim());
+      const normHeaders = rawHeaders.map(h => normalizeKey_(h));
+      const rows = [];
+
+      for (let i = headerIdx + 1; i < values.length; i++) {
+        const row = values[i];
+        if (row.every(cell => String(cell || '').trim() === '')) continue;
+
+        const raw = {};
+        const norm = {};
+        const cells = [];
+        for (let c = 0; c < rawHeaders.length; c++) {
+          const val = String(row[c] || '').trim();
+          const rh = rawHeaders[c];
+          const nh = normHeaders[c];
+          if (rh) raw[rh] = val;
+          if (nh && !(nh in norm && norm[nh] !== '')) norm[nh] = val;
+          cells.push({ rawHeader: rh, normHeader: nh, val: val });
+        }
+        rows.push({ raw, norm, cells });
+      }
+      return { sheetName: sheet.getName(), headers: rawHeaders, rows };
+    };
+
+    const faqCandidates = [
+      'Pertanyaan yang Sering Diajukan',
+      'FAQ',
+      'F.A.Q',
+      'FAQs',
+      'Frequently Asked Questions',
+      'Tanya Jawab',
+      'Tanya & Jawab',
+      'QnA',
+      'Q&A',
+      'Q & A',
+      'Pertanyaan Umum',
+      'Pertanyaan',
+      'Questions'
+    ];
+
+    const ignoredSet = new Set(ignoredSheets);
+    const allPublicSheets = ss.getSheets().filter(s => !ignoredSet.has(s.getName()));
+    const normCandidates = faqCandidates.map(c => normalizeKey_(c));
+
+    let faqData = { sheetName: '', headers: [], rows: [] };
+    const matchedSheets = [];
+    const seen = new Set();
+
+    for (let c of normCandidates) {
+      for (let s of allPublicSheets) {
+        const name = s.getName();
+        if (!seen.has(name) && normalizeKey_(name) === c) {
+          seen.add(name);
+          matchedSheets.push(s);
+        }
+      }
+    }
+    for (let c of normCandidates) {
+      for (let s of allPublicSheets) {
+        const name = s.getName();
+        const sn = normalizeKey_(name);
+        if (!seen.has(name) && sn && c && (sn.includes(c) || c.includes(sn))) {
+          seen.add(name);
+          matchedSheets.push(s);
+        }
+      }
+    }
+
+    for (let s of matchedSheets) {
+      const parsed = parseFaqSheet_(s);
+      if (parsed.rows.length > 0) {
+        faqData = parsed;
+        break;
+      }
+    }
+
+    if (!faqData.rows.length) {
+      for (let s of allPublicSheets) {
+        if (seen.has(s.getName())) continue;
+        const parsed = parseFaqSheet_(s);
+        const nh = parsed.headers.map(h => normalizeKey_(h));
+        const hasQ = nh.some(h => /^(q|q_id|q_in|q_en)$/.test(h) || /(pertanyaan|question|tanya)/.test(h));
+        const hasA = nh.some(h => /^(a|a_id|a_in|a_en)$/.test(h) || /(jawaban|answer|jawab)/.test(h));
+        if (hasQ && hasA && parsed.rows.length > 0) {
+          faqData = parsed;
+          break;
+        }
+      }
+    }
+
+    const pickByPattern_ = (r, regex) => {
+      const hit = r.cells.find(c => c.val && regex.test(c.normHeader));
+      return hit ? hit.val : '';
+    };
+
     return faqData.rows.map((r) => {
-      let qId = pick_(r, ['Q_ID', 'Q_IN', 'Pertanyaan_ID', 'Pertanyaan_IN', 'Soal_ID', 'Question_ID', 'Judul_ID', 'Q', 'Pertanyaan', 'Soal', 'Question']);
-      let qEn = pick_(r, ['Q_EN', 'Pertanyaan_EN', 'Soal_EN', 'Question_EN', 'Judul_EN']);
-      let aId = pick_(r, ['A_ID', 'A_IN', 'Jawaban_ID', 'Jawaban_IN', 'Answer_ID', 'Isi_ID', 'Penjelasan_ID', 'A', 'Jawaban', 'Answer', 'Isi']);
-      let aEn = pick_(r, ['A_EN', 'Jawaban_EN', 'Answer_EN', 'Isi_EN', 'Penjelasan_EN']);
+      let qId = pick_(r, ['Q_ID', 'Q_IN', 'Pertanyaan_ID', 'Pertanyaan_IN', 'Pertanyaan_Indonesia', 'Tanya_ID', 'Tanya_IN', 'Soal_ID', 'Question_ID', 'Judul_ID', 'Q', 'Pertanyaan', 'Tanya', 'Soal', 'Question'])
+        || pickByPattern_(r, /(pertanyaan|question|tanya).*(id|in|indo)/)
+        || pickByPattern_(r, /^(q|pertanyaan|tanya|soal)$/);
+      let qEn = pick_(r, ['Q_EN', 'Pertanyaan_EN', 'Pertanyaan_English', 'Pertanyaan_Inggris', 'Tanya_EN', 'Soal_EN', 'Question_EN', 'Judul_EN'])
+        || pickByPattern_(r, /(pertanyaan|question|tanya).*(en|eng|inggris)/);
+      let aId = pick_(r, ['A_ID', 'A_IN', 'Jawaban_ID', 'Jawaban_IN', 'Jawaban_Indonesia', 'Jawab_ID', 'Jawab_IN', 'Answer_ID', 'Isi_ID', 'Penjelasan_ID', 'A', 'Jawaban', 'Jawab', 'Answer', 'Isi'])
+        || pickByPattern_(r, /(jawaban|answer|jawab).*(id|in|indo)/)
+        || pickByPattern_(r, /^(a|jawaban|jawab|penjelasan)$/);
+      let aEn = pick_(r, ['A_EN', 'Jawaban_EN', 'Jawaban_English', 'Jawaban_Inggris', 'Jawab_EN', 'Answer_EN', 'Isi_EN', 'Penjelasan_EN'])
+        || pickByPattern_(r, /(jawaban|answer|jawab).*(en|eng|inggris)/);
 
       const rem = textCells_(r, [qId, qEn, aId, aEn]);
-      if (!qId && rem.length) qId = rem.shift();
+      const remId = [];
+      const remEn = [];
+      rem.forEach(txt => {
+        if (detectLang_(txt) === 'en') remEn.push(txt);
+        else remId.push(txt);
+      });
+
+      if (!qId && remId.length) qId = remId.shift();
+      if (!aId && remId.length) aId = remId.shift();
+      if (!qEn && remEn.length) qEn = remEn.shift();
+      if (!aEn && remEn.length) aEn = remEn.shift();
+
+      if (!qId && qEn) qId = qEn;
       if (!qEn) qEn = qId;
-      if (!aId && rem.length) aId = rem.shift();
+      if (!aId && aEn) aId = aEn;
       if (!aEn) aEn = aId;
 
       return {
@@ -368,7 +509,7 @@ function getAllWebsiteData() {
         A_ID: aId,
         A_EN: aEn
       };
-    });
+    }).filter(item => item.Q_ID || item.Q_EN || item.A_ID || item.A_EN);
   }, errors, 'FAQ');
 
   // 7. PENDAFTARAN

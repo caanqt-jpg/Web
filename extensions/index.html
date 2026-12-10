@@ -358,9 +358,50 @@ html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1!important;transform:none!important}
 }
+
+/* ===== PERBAIKAN MODE GELAP (ANTI-OVERRIDE TAILWIND CDN) ===== */
+html.dark, body.dark { color-scheme: dark; }
+html.dark body, body.dark { background: #070E1A !important; color: #F1F5F9 !important; }
+body.dark .site-header { background: rgba(9,19,35,.92) !important; border-color: rgba(56,189,248,.22) !important; color: #F1F5F9 !important; }
+body.dark .site-footer { background: #060C16 !important; border-color: rgba(56,189,248,.2) !important; color: #E2E8F0 !important; }
+body.dark .mobile-nav { background: rgba(11,23,41,.97) !important; border-color: rgba(56,189,248,.2) !important; }
+html.dark .bg-hero-mesh, body.dark .bg-hero-mesh {
+  background-color: #071120 !important;
+  background-image:
+    radial-gradient(at 14% 20%, rgba(56,189,248,.24) 0px, transparent 48%),
+    radial-gradient(at 86% 14%, rgba(254,240,138,.14) 0px, transparent 50%),
+    radial-gradient(at 72% 85%, rgba(30,64,175,.28) 0px, transparent 55%),
+    linear-gradient(135deg, #060D1A 0%, #0B1B30 52%, #081222 100%) !important;
+  border-color: rgba(56,189,248,.22) !important;
+  color: #F8FAFC !important;
+}
+body.dark .sec-light { background: linear-gradient(180deg, #070E1A 0%, #0A1526 55%, #070E1A 100%) !important; }
+body.dark .sec-soft { background: linear-gradient(135deg, #0B172A 0%, #0F2038 52%, #0A1628 100%) !important; border-color: rgba(56,189,248,.18) !important; }
+body.dark .sec-accent { background: linear-gradient(135deg, #09182D 0%, #0E2542 50%, #081526 100%) !important; border-color: rgba(56,189,248,.24) !important; color: #F8FAFC !important; }
+html.dark .card, body.dark .card { background: rgba(15,29,49,.88) !important; border-color: rgba(56,189,248,.22) !important; color: #F1F5F9 !important; }
+html.dark .card:hover, body.dark .card:hover { background: rgba(19,37,62,.96) !important; border-color: rgba(56,189,248,.5) !important; }
+body.dark .text-ink { color: #F1F5F9 !important; }
+body.dark .text-ink\/90 { color: rgba(241,245,249,.94) !important; }
+body.dark .text-ink\/85 { color: rgba(226,232,240,.88) !important; }
+body.dark .text-ink\/80 { color: rgba(203,213,225,.82) !important; }
+body.dark .text-slate-700 { color: #CBD5E1 !important; }
+body.dark .text-slate-600, body.dark .text-slate-500 { color: #94A3B8 !important; }
+body.dark .bg-skySoft { background: #11223B !important; }
+body.dark .border-skySoft, body.dark .border-skySoft\/80 { border-color: rgba(56,189,248,.18) !important; }
+body.dark .dark-ink-keep { color: #0F2942 !important; }
+body.dark .hero-title-grad { background: linear-gradient(120deg, #F8FAFC 0%, #7DD3FC 48%, #FEF08A 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+body.dark .float-badge { background: rgba(13,26,45,.92) !important; border-color: rgba(56,189,248,.35) !important; }
+body.dark .form-input { background: #0A1526 !important; border-color: rgba(56,189,248,.28) !important; color: #F1F5F9 !important; }
+body.dark .map-frame { filter: invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%); }
+html.dark .btn-outline, body.dark .btn-outline { background: rgba(15,29,49,.75) !important; color: #E2E8F0 !important; border-color: rgba(125,211,252,.5) !important; }
+html.dark .pill, body.dark .pill { background: rgba(15,29,49,.88) !important; border-color: rgba(56,189,248,.28) !important; color: #E2E8F0 !important; }
+html.dark .pill.on, body.dark .pill.on { background: #FEF08A !important; border-color: #FDE047 !important; color: #0F2942 !important; }
+html.dark .nav-btn.active, body.dark .nav-btn.active { background: #FEF08A !important; border-color: #FDE047 !important; color: #0F2942 !important; }
+html.dark .theme-toggle-btn, body.dark .theme-toggle-btn { background: #1E293B !important; border-color: rgba(56,189,248,.45) !important; color: #FDE047 !important; }
+html.dark .lang-switch, body.dark .lang-switch { background: #1E293B !important; border-color: rgba(56,189,248,.45) !important; color: #E2E8F0 !important; }
 </style>
 </head>
-<body x-data="app()" x-init="init()" x-cloak>
+<body x-data="app()" :class="{ 'dark': dark }" :data-theme="dark ? 'dark' : 'light'" x-cloak>
 
 <!-- NAVBAR + SCROLL PROGRESS -->
 <header class="site-header sticky top-0 z-40 bg-skyMain/95 backdrop-blur-md text-ink border-b border-skyDeep/60 shadow-sm transition-colors duration-300">
@@ -382,17 +423,21 @@ html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 
               @click="toggleDark()"
               :aria-label="dark ? t('lightMode') : t('darkMode')"
               :title="dark ? t('lightMode') : t('darkMode')"
-              class="w-9 h-9 rounded-lg border border-ink/20 dark:border-sky-400/35 bg-white/80 dark:bg-slate-800/90 flex items-center justify-center shadow-sm hover:scale-105 hover:bg-accent dark:hover:bg-slate-700 transition cursor-pointer">
-        <span x-show="!dark" class="flex items-center justify-center text-ink">
-          <i data-lucide="moon" class="w-4 h-4"></i>
-        </span>
-        <span x-show="dark" class="flex items-center justify-center text-yellow-300">
-          <i data-lucide="sun" class="w-4 h-4"></i>
-        </span>
+              class="theme-toggle-btn w-9 h-9 rounded-lg border border-ink/20 bg-white/80 text-ink flex items-center justify-center shadow-sm hover:scale-105 hover:bg-accent transition cursor-pointer">
+        <svg x-show="!dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <svg x-show="dark" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-yellow-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/><path d="M12 20v2"/>
+          <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+          <path d="M2 12h2"/><path d="M20 12h2"/>
+          <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
       </button>
 
       <!-- Bahasa ID / EN -->
-      <div class="flex rounded-lg overflow-hidden border border-ink/20 dark:border-sky-400/35 bg-white/80 dark:bg-slate-800/90 text-sm shadow-sm" role="group" aria-label="Language">
+      <div class="lang-switch flex rounded-lg overflow-hidden border border-ink/20 dark:border-sky-400/35 bg-white/80 dark:bg-slate-800/90 text-sm shadow-sm" role="group" aria-label="Language">
         <button type="button" @click="lang='id'" :class="lang=='id'?'bg-accent dark-ink-keep font-bold':'hover:bg-accent/50'" class="px-2.5 py-1 transition cursor-pointer">ID</button>
         <button type="button" @click="lang='en'" :class="lang=='en'?'bg-accent dark-ink-keep font-bold':'hover:bg-accent/50'" class="px-2.5 py-1 transition cursor-pointer">EN</button>
       </div>
@@ -813,19 +858,19 @@ html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 
   </div>
 </section>
 
-<!-- FAQ -->
+<!-- FAQ (PERBAIKAN) -->
 <section id="faq" :class="flash==='faq' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-mist via-white to-skySoft/45">
   <div class="pointer-events-none absolute inset-0 bg-pattern-diagonal opacity-65"></div>
   <div class="pointer-events-none absolute top-1/2 -translate-y-1/2 left-10 w-72 h-72 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
   <div class="pointer-events-none absolute top-10 right-10 w-64 h-64 rounded-full bg-accent/55 dark:bg-amber-300/10 blur-3xl animate-orb" style="animation-delay:3s"></div>
 
   <div class="relative max-w-3xl mx-auto px-4 py-16">
-    <div class="reveal">
+    <div>
       <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_faq')"></h2>
     </div>
     <div class="mt-6 space-y-3">
-      <template x-for="(q,i) in d.FAQ" :key="i">
-        <div class="card reveal" :class="faq===i && 'border-skyMid dark:border-sky-400 ring-1 ring-skyMain dark:ring-sky-400/35'">
+      <template x-for="(q,i) in d.FAQ" :key="'faq_'+i+'_'+lang">
+        <div class="card animate-panel" :class="faq===i && 'border-skyMid dark:border-sky-400 ring-1 ring-skyMain dark:ring-sky-400/35'">
           <button type="button" class="w-full flex justify-between items-center gap-3 p-4 text-left font-bold text-ink cursor-pointer" @click="faq=(faq===i?null:i)" :aria-expanded="faq===i">
             <span x-text="f(q,'Q')"></span>
             <span class="w-7 h-7 rounded-full bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 font-bold transition-transform duration-200" :class="faq===i && 'rotate-45'" x-text="'+'"></span>
@@ -835,6 +880,10 @@ html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 
           </div>
         </div>
       </template>
+
+      <div x-show="!loading && (!d.FAQ || !d.FAQ.length)" class="card p-5 text-sm text-slate-600 text-center">
+        <span x-text="lang==='en' ? 'No FAQ entries found in the spreadsheet yet.' : 'Belum ada data FAQ yang terbaca dari Spreadsheet.'"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -1033,7 +1082,7 @@ html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 
 const HERO_DRIVE_ID = '1GQ8Y6SOvc0bhfiRqKQ_9dIe9hS8eYwY-';
 
 function app(){return{
-  lang:'id',dark:false,menu:false,tab:'overview',sem:1,step:0,job:null,faq:null,storyFilter:'all',activeNav:'',flash:'',_ft:null,
+  lang:'id',dark:false,menu:false,tab:'overview',sem:1,step:0,job:null,faq:null,storyFilter:'all',activeNav:'',flash:'',_ft:null,_inited:false,
   scrollPct:0,showTop:false,
   loading:true,err:false,errMsg:'',sent:false,sending:false,formErr:'',
   nav:['profil','kurikulum','karier','fasilitas','kegiatan','testimoni','faq','daftar','kontak'],
@@ -1088,10 +1137,16 @@ function app(){return{
     footer:'D-IV Digital Office Management - Faculty of Vocational Studies, Universitas Airlangga',disclaimer:'This site is informational. Admission schedules, tuition fees, and official updates follow Universitas Airlangga official portals.'}
   },
   t(k){return this.T[this.lang][k]||k},
-  toggleDark(){
-    this.dark=!this.dark;
+  applyTheme(isDark){
+    this.dark=Boolean(isDark);
     document.documentElement.classList.toggle('dark',this.dark);
+    if(document.body)document.body.classList.toggle('dark',this.dark);
+    document.documentElement.setAttribute('data-theme',this.dark?'dark':'light');
+    document.documentElement.style.colorScheme=this.dark?'dark':'light';
     try{localStorage.setItem('mpd_theme',this.dark?'dark':'light')}catch(e){}
+  },
+  toggleDark(){
+    this.applyTheme(!this.dark);
   },
   f(o,k){
     if(!o)return '';
@@ -1234,13 +1289,11 @@ function app(){return{
     });
   },
   init(){
-    try{
-      const saved=localStorage.getItem('mpd_theme');
-      if(saved==='dark'){
-        this.dark=true;
-        document.documentElement.classList.add('dark');
-      }
-    }catch(e){}
+    if(this._inited)return;
+    this._inited=true;
+    let saved='light';
+    try{saved=localStorage.getItem('mpd_theme')||'light'}catch(e){}
+    this.applyTheme(saved==='dark');
 
     this.form.peran=this.t('r1');
     this.$watch('lang',()=>{document.documentElement.lang=this.lang;this.form.peran=this.t('r1')});
