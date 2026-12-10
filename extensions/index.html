@@ -4,157 +4,674 @@
 <base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>D-IV Manajemen Perkantoran Digital - UNAIR</title>
+<title>D-IV Manajemen Perkantoran Digital</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={theme:{extend:{colors:{navy:'#0B2447',royal:'#19376D',gold:'#F59E0B',mist:'#F8FAFC'}}}}</script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        skyMain: '#ADD8E6',
+        skyDeep: '#7BB8CE',
+        skyMid: '#468BA6',
+        skySoft: '#EAF6FA',
+        ink: '#0F2942',
+        accent: '#FFFACD',
+        accentHover: '#F5ECAA',
+        accentBorder: '#DCD292',
+        mist: '#F4FAFC'
+      }
+    }
+  }
+}
+</script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
 <script src="https://unpkg.com/lucide@0.469.0"></script>
 <style>
-[x-cloak]{display:none!important}html{scroll-behavior:smooth}body{background:#F8FAFC;color:#0f172a;font-family:'Segoe UI',system-ui,sans-serif}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 4px 18px rgba(11,36,71,.06);transition:box-shadow .25s,border-color .25s}
-.card:hover{box-shadow:0 10px 28px rgba(11,36,71,.12)}
-.badge{display:inline-block;font-size:.7rem;padding:.1rem .55rem;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.3rem;border-radius:.75rem;font-weight:600;transition:.2s}
-.pill{padding:.45rem .95rem;border-radius:999px;font-size:.9rem;border:1px solid #cbd5e1;background:#fff;transition:.2s}
-.pill.on{background:#0B2447;color:#fff;border-color:#0B2447}
-:focus-visible{outline:2px solid #F59E0B;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+[x-cloak]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  background:#F4FAFC;
+  color:#0F2942;
+  font-family:'Segoe UI',system-ui,sans-serif;
+  overflow-x:hidden;
+  transition:background-color .35s ease, color .35s ease;
+}
+
+/* ===== MODE HITAM (DARK MODE) ===== */
+html.dark body{
+  background:#070E1A;
+  color:#F1F5F9;
+}
+html.dark .site-header{
+  background:rgba(9,19,35,.9) !important;
+  border-color:rgba(56,189,248,.22) !important;
+  color:#F1F5F9 !important;
+}
+html.dark .site-footer{
+  background:#060C16 !important;
+  border-color:rgba(56,189,248,.2) !important;
+  color:#E2E8F0 !important;
+}
+html.dark .mobile-nav{
+  background:rgba(11,23,41,.97) !important;
+  border-color:rgba(56,189,248,.2) !important;
+}
+html.dark .bg-hero-mesh{
+  background-color:#071120;
+  background-image:
+    radial-gradient(at 14% 20%, rgba(56,189,248,.24) 0px, transparent 48%),
+    radial-gradient(at 86% 14%, rgba(254,240,138,.14) 0px, transparent 50%),
+    radial-gradient(at 72% 85%, rgba(30,64,175,.28) 0px, transparent 55%),
+    linear-gradient(135deg, #060D1A 0%, #0B1B30 52%, #081222 100%);
+  border-color:rgba(56,189,248,.22) !important;
+  color:#F8FAFC !important;
+}
+html.dark .sec-light{
+  background:linear-gradient(180deg, #070E1A 0%, #0A1526 55%, #070E1A 100%) !important;
+}
+html.dark .sec-soft{
+  background:linear-gradient(135deg, #0B172A 0%, #0F2038 52%, #0A1628 100%) !important;
+  border-color:rgba(56,189,248,.18) !important;
+}
+html.dark .sec-accent{
+  background:linear-gradient(135deg, #09182D 0%, #0E2542 50%, #081526 100%) !important;
+  border-color:rgba(56,189,248,.24) !important;
+  color:#F8FAFC !important;
+}
+html.dark .text-ink{color:#F1F5F9 !important}
+html.dark .text-ink\/85{color:rgba(226,232,240,.88) !important}
+html.dark .text-ink\/90{color:rgba(241,245,249,.94) !important}
+html.dark .text-ink\/80{color:rgba(203,213,225,.82) !important}
+html.dark .text-slate-700{color:#CBD5E1 !important}
+html.dark .text-slate-600{color:#94A3B8 !important}
+html.dark .text-slate-500{color:#94A3B8 !important}
+html.dark .border-skySoft,
+html.dark .border-skySoft\/80{border-color:rgba(56,189,248,.18) !important}
+html.dark .bg-skySoft{background:#11223B !important}
+html.dark .dark-ink-keep{color:#0F2942 !important}
+
+/* Kartu 3D & Spotlight Glow */
+.card{
+  --mx:50%;
+  --my:50%;
+  position:relative;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border:1px solid #CFE8F0;
+  border-radius:1.1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 6px 22px rgba(15,41,66,.07),
+    0 1px 2px rgba(15,41,66,.04);
+  transform-style:preserve-3d;
+  transition:transform .26s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .3s ease, background-color .3s ease;
+}
+.card::before{
+  content:'';
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  opacity:0;
+  background:radial-gradient(320px circle at var(--mx) var(--my), rgba(255,250,205,.55), rgba(123,184,206,.16) 45%, transparent 72%);
+  transition:opacity .3s ease;
+  z-index:0;
+}
+.card > *{position:relative;z-index:1}
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    0 18px 36px rgba(15,41,66,.13),
+    0 4px 12px rgba(70,139,166,.12);
+  border-color:#7BB8CE;
+  background:#ffffff;
+}
+.card:hover::before{opacity:1}
+
+html.dark .card{
+  background:rgba(15,29,49,.84);
+  border-color:rgba(56,189,248,.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    0 10px 30px rgba(0,0,0,.42);
+}
+html.dark .card::before{
+  background:radial-gradient(340px circle at var(--mx) var(--my), rgba(56,189,248,.18), rgba(254,240,138,.08) 45%, transparent 72%);
+}
+html.dark .card:hover{
+  background:rgba(19,37,62,.95);
+  border-color:rgba(56,189,248,.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    0 20px 42px rgba(0,0,0,.58),
+    0 0 24px rgba(56,189,248,.14);
+}
+html.dark .float-badge{
+  background:rgba(13,26,45,.92) !important;
+  border-color:rgba(56,189,248,.35) !important;
+}
+html.dark .form-input{
+  background:#0A1526 !important;
+  border-color:rgba(56,189,248,.28) !important;
+  color:#F1F5F9 !important;
+}
+html.dark .form-input:focus{
+  border-color:#38BDF8 !important;
+  box-shadow:0 0 0 3px rgba(56,189,248,.18);
+}
+html.dark .map-frame{
+  filter:invert(92%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+/* Latar Belakang Berpola untuk Tiap Section */
+.bg-pattern-grid{
+  background-image:
+    linear-gradient(to right, rgba(70,139,166,.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(70,139,166,.08) 1px, transparent 1px);
+  background-size:32px 32px;
+}
+html.dark .bg-pattern-grid{
+  background-image:
+    linear-gradient(to right, rgba(56,189,248,.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56,189,248,.07) 1px, transparent 1px);
+}
+.bg-pattern-dots{
+  background-image:radial-gradient(rgba(70,139,166,.18) 1.35px, transparent 1.35px);
+  background-size:22px 22px;
+}
+html.dark .bg-pattern-dots{
+  background-image:radial-gradient(rgba(125,211,252,.14) 1.35px, transparent 1.35px);
+}
+.bg-pattern-diagonal{
+  background-image:repeating-linear-gradient(
+    -45deg,
+    rgba(123,184,206,.09) 0px,
+    rgba(123,184,206,.09) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+}
+html.dark .bg-pattern-diagonal{
+  background-image:repeating-linear-gradient(
+    -45deg,
+    rgba(56,189,248,.07) 0px,
+    rgba(56,189,248,.07) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+}
+.bg-hero-mesh{
+  background-color:#B9E1EF;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(255,250,205,.72) 0px, transparent 48%),
+    radial-gradient(at 88% 15%, rgba(123,184,206,.75) 0px, transparent 52%),
+    radial-gradient(at 76% 85%, rgba(70,139,166,.28) 0px, transparent 50%),
+    linear-gradient(135deg, #98CCE0 0%, #BCE3F0 52%, #E3F4FA 100%);
+}
+
+/* Judul Hero Gradient Hidup */
+.hero-title-grad{
+  background:linear-gradient(120deg, #0A2036 0%, #164E63 45%, #0F2942 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:textShimmer 7s ease-in-out infinite;
+}
+html.dark .hero-title-grad{
+  background:linear-gradient(120deg, #F8FAFC 0%, #7DD3FC 48%, #FEF08A 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.card-icon-wrap{
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+}
+.card:hover .card-icon-wrap{
+  transform:scale(1.1) rotate(-5deg);
+  box-shadow:0 6px 14px rgba(15,41,66,.16);
+}
+
+/* Badge, Tombol, Pill, Nav */
+.badge{
+  display:inline-block;font-size:.72rem;font-weight:700;padding:.22rem .72rem;border-radius:999px;
+  background:#FFFACD;color:#0F2942 !important;border:1px solid #DCD292;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+html.dark .badge{
+  background:#FEF08A;border-color:#FDE047;color:#0F2942 !important;
+}
+
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.75rem 1.4rem;border-radius:.85rem;font-weight:700;
+  background:linear-gradient(180deg, #FFFCE0 0%, #FFF7BA 100%);
+  color:#0F2942 !important;border:1px solid #DCD292;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 4px 12px rgba(15,41,66,.12);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), background .2s, box-shadow .2s;
+  cursor:pointer;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(120deg, transparent 30%, rgba(255,255,255,.75) 50%, transparent 70%);
+  transform:translateX(-120%);transition:transform .6s ease;
+}
+.btn:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,41,66,.18)}
+.btn:active{transform:scale(.97)}
+
+.btn-outline{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.75rem 1.4rem;border-radius:.85rem;font-weight:700;
+  background:rgba(255,255,255,.76);backdrop-filter:blur(6px);
+  color:#0F2942;border:1.5px solid #0F2942;
+  box-shadow:0 3px 10px rgba(15,41,66,.08);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), background .2s, box-shadow .2s, border-color .2s, color .2s;
+  cursor:pointer;
+}
+.btn-outline:hover{background:#FFFACD;border-color:#C9BC6D;color:#0F2942 !important;transform:translateY(-2px);box-shadow:0 10px 20px rgba(15,41,66,.14)}
+html.dark .btn-outline{
+  background:rgba(15,29,49,.7);
+  color:#E2E8F0;
+  border-color:rgba(125,211,252,.5);
+}
+html.dark .btn-outline:hover{
+  background:#FEF08A;border-color:#FEF08A;color:#0F2942 !important;
+}
+
+.pill{
+  padding:.48rem 1.08rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  border:1px solid #B8DCE8;background:rgba(255,255,255,.92);color:#0F2942;
+  box-shadow:0 2px 6px rgba(15,41,66,.05);
+  transition:transform .18s ease, background .2s, border-color .2s, box-shadow .2s, color .2s;
+  cursor:pointer;
+}
+.pill:hover{background:#FFFACD;border-color:#DCD292;color:#0F2942 !important;transform:translateY(-2px)}
+.pill.on{background:#FFFACD;color:#0F2942 !important;border-color:#C9BC6D;font-weight:700;box-shadow:0 5px 14px rgba(15,41,66,.14);transform:translateY(-1px)}
+html.dark .pill{
+  background:rgba(15,29,49,.85);
+  border-color:rgba(56,189,248,.28);
+  color:#E2E8F0;
+}
+html.dark .pill.on{
+  background:#FEF08A;border-color:#FDE047;color:#0F2942 !important;
+  box-shadow:0 0 18px rgba(254,240,138,.25);
+}
+
+.nav-btn{padding:.38rem .68rem;border-radius:.6rem;transition:background .2s, transform .15s, color .2s;cursor:pointer;white-space:nowrap}
+.nav-btn:hover{background:rgba(255,250,205,.82);color:#0F2942 !important;transform:translateY(-1px)}
+.nav-btn.active{background:#FFFACD;color:#0F2942 !important;border:1px solid #DCD292;font-weight:700;box-shadow:0 2px 6px rgba(15,41,66,.1)}
+html.dark .nav-btn.active{background:#FEF08A;border-color:#FDE047;color:#0F2942 !important}
+
+/* Keyframes Animasi */
+@keyframes floatSlow{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-8px)}
+}
+@keyframes blobDrift{
+  0%,100%{transform:translate(0px,0px) scale(1)}
+  50%{transform:translate(18px,-14px) scale(1.07)}
+}
+@keyframes textShimmer{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes fadeSlideUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes sectionPulse{
+  0%{box-shadow:inset 0 0 0 4px #FFFACD,0 0 0 0 rgba(255,250,205,.9)}
+  50%{box-shadow:inset 0 0 0 4px #DCD292,0 0 28px rgba(173,216,230,.85)}
+  100%{box-shadow:inset 0 0 0 0 transparent}
+}
+@keyframes orbPulse{
+  0%,100%{opacity:.5;transform:scale(1)}
+  50%{opacity:.85;transform:scale(1.08)}
+}
+
+.animate-float{animation:floatSlow 4.2s ease-in-out infinite}
+.animate-blob{animation:blobDrift 9s ease-in-out infinite}
+.animate-orb{animation:orbPulse 7s ease-in-out infinite}
+.animate-panel{animation:fadeSlideUp .38s cubic-bezier(.22,1,.36,1) both}
+.section-flash{animation:sectionPulse 1.2s ease-out}
+
+/* Scroll Reveal */
+.reveal{
+  opacity:0;
+  transform:translateY(22px) scale(.985);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+:focus-visible{outline:2px solid #468BA6;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body x-data="app()" x-init="init()" x-cloak>
 
-<!-- NAVBAR -->
-<header class="sticky top-0 z-40 bg-navy text-white shadow-lg">
-  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-    <a href="#top" class="font-bold leading-tight"><span class="text-gold">D4 MPD</span> <span class="hidden sm:inline text-sm font-normal text-slate-200">UNAIR</span></a>
-    <nav class="hidden lg:flex gap-5 text-sm">
-      <template x-for="n in nav" :key="n"><a :href="'#'+n" class="hover:text-gold" x-text="t('n_'+n)"></a></template>
+<!-- NAVBAR + SCROLL PROGRESS -->
+<header class="site-header sticky top-0 z-40 bg-skyMain/95 backdrop-blur-md text-ink border-b border-skyDeep/60 shadow-sm transition-colors duration-300">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+    <button type="button" @click="go('top')" class="font-extrabold tracking-tight leading-tight flex items-center gap-2 cursor-pointer shrink-0 group">
+      <span class="dark-ink-keep px-2.5 py-1 rounded-lg bg-accent border border-accentBorder text-ink text-sm shadow-sm transition-transform group-hover:scale-105">D4 MPD</span>
+      <span class="hidden sm:inline text-sm font-bold text-ink">UNAIR</span>
+    </button>
+
+    <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+      <template x-for="n in nav" :key="n">
+        <button type="button" @click="go(n)" class="nav-btn" :class="activeNav===n && 'active'" x-text="t('n_'+n)"></button>
+      </template>
     </nav>
-    <div class="flex items-center gap-2">
-      <div class="flex rounded-lg overflow-hidden border border-white/30 text-sm" role="group" aria-label="Language">
-        <button @click="lang='id'" :class="lang=='id'?'bg-gold text-navy font-bold':''" class="px-3 py-1">ID</button>
-        <button @click="lang='en'" :class="lang=='en'?'bg-gold text-navy font-bold':''" class="px-3 py-1">EN</button>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Sakelar Mode Hitam / Terang -->
+      <button type="button"
+              @click="toggleDark()"
+              :aria-label="dark ? t('lightMode') : t('darkMode')"
+              :title="dark ? t('lightMode') : t('darkMode')"
+              class="w-9 h-9 rounded-lg border border-ink/20 dark:border-sky-400/35 bg-white/80 dark:bg-slate-800/90 flex items-center justify-center shadow-sm hover:scale-105 hover:bg-accent dark:hover:bg-slate-700 transition cursor-pointer">
+        <span x-show="!dark" class="flex items-center justify-center text-ink">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </span>
+        <span x-show="dark" class="flex items-center justify-center text-yellow-300">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </span>
+      </button>
+
+      <!-- Bahasa ID / EN -->
+      <div class="flex rounded-lg overflow-hidden border border-ink/20 dark:border-sky-400/35 bg-white/80 dark:bg-slate-800/90 text-sm shadow-sm" role="group" aria-label="Language">
+        <button type="button" @click="lang='id'" :class="lang=='id'?'bg-accent dark-ink-keep font-bold':'hover:bg-accent/50'" class="px-2.5 py-1 transition cursor-pointer">ID</button>
+        <button type="button" @click="lang='en'" :class="lang=='en'?'bg-accent dark-ink-keep font-bold':'hover:bg-accent/50'" class="px-2.5 py-1 transition cursor-pointer">EN</button>
       </div>
-      <button class="lg:hidden p-2" @click="menu=!menu" aria-label="Menu"><i data-lucide="menu"></i></button>
+
+      <button type="button" class="lg:hidden p-2 rounded-lg bg-accent border border-accentBorder dark-ink-keep cursor-pointer" @click="menu=!menu" aria-label="Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
     </div>
   </div>
-  <nav x-show="menu" class="lg:hidden bg-royal px-4 py-3 grid grid-cols-2 gap-2 text-sm">
-    <template x-for="n in nav" :key="n"><a :href="'#'+n" @click="menu=false" class="py-1" x-text="t('n_'+n)"></a></template>
+
+  <!-- Progress Bar -->
+  <div class="h-1 w-full bg-skyDeep/25 dark:bg-slate-800 overflow-hidden">
+    <div class="h-full bg-gradient-to-r from-skyMid via-sky-400 to-amber-300 transition-all duration-150" :style="'width:'+scrollPct+'%'"></div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <nav x-show="menu" x-transition class="mobile-nav lg:hidden bg-[#9ACCE0]/95 backdrop-blur-md px-4 py-3 grid grid-cols-2 gap-2 text-sm font-semibold border-t border-ink/15">
+    <template x-for="n in nav" :key="n">
+      <button type="button" @click="go(n)" class="text-left py-1.5 px-2.5 rounded-lg transition cursor-pointer" :class="activeNav===n ? 'bg-accent dark-ink-keep border border-accentBorder font-bold' : 'hover:bg-accent/70 hover:text-ink'" x-text="t('n_'+n)"></button>
+    </template>
   </nav>
 </header>
 
 <main id="top">
-<!-- HERO -->
-<section class="bg-gradient-to-br from-navy via-royal to-royal text-white">
-  <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
-    <div>
-      <p class="text-gold font-semibold mb-3" x-text="t('faculty')"></p>
-      <h1 class="text-3xl md:text-5xl font-extrabold leading-tight" x-text="t('heroH')"></h1>
-      <p class="mt-5 text-slate-200 max-w-xl" x-text="t('heroS')"></p>
+<!-- HERO / HEADER UTAMA -->
+<section class="relative overflow-hidden bg-hero-mesh text-ink border-b border-skyDeep/50">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-grid opacity-70"></div>
+  <div class="pointer-events-none absolute -top-20 -left-20 w-80 h-80 rounded-full bg-accent/55 dark:bg-sky-500/20 blur-3xl animate-blob"></div>
+  <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-skyMid/25 dark:bg-amber-300/10 blur-3xl animate-blob" style="animation-delay:3s"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 pt-12 pb-20 md:pt-20 md:pb-28 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-6 animate-panel">
+      <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent border border-accentBorder text-xs md:text-sm font-bold mb-4 dark-ink-keep shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-skyMid animate-ping"></span>
+        <span x-text="t('faculty')"></span>
+      </p>
+      <h1 class="hero-title-grad text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight" x-text="t('heroH')"></h1>
+      <p class="mt-3 text-lg md:text-xl font-bold text-ink/90" x-text="t('heroTagline')"></p>
+      <p class="mt-4 text-ink/85 max-w-xl leading-relaxed" x-text="t('heroS')"></p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#kurikulum" class="btn bg-gold text-navy hover:brightness-110"><i data-lucide="book-open"></i><span x-text="t('cta1')"></span></a>
-        <a href="#daftar" class="btn border border-white/60 hover:bg-white/10"><i data-lucide="clipboard-check"></i><span x-text="t('cta2')"></span></a>
+        <button type="button" @click="go('kurikulum')" class="btn group">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span x-text="t('cta1')"></span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+        </button>
+        <button type="button" @click="go('daftar')" class="btn-outline group">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span x-text="t('cta2')"></span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+        </button>
       </div>
-      <ul class="mt-8 flex flex-wrap gap-2 text-sm">
-        <template x-for="h in ['h1','h2','h3']"><li class="px-3 py-1 rounded-full bg-white/10 border border-white/20" x-text="t(h)"></li></template>
+      <ul class="mt-8 flex flex-wrap gap-2.5 text-sm font-semibold">
+        <template x-for="h in ['h1','h2','h3']">
+          <li class="px-3.5 py-1.5 rounded-full bg-accent/95 border border-accentBorder dark-ink-keep shadow-sm transition-transform hover:-translate-y-1 hover:shadow-md" x-text="t(h)"></li>
+        </template>
       </ul>
     </div>
-    <div class="hidden md:block" aria-hidden="true">
-      <div class="rounded-2xl bg-white/10 border border-white/20 p-6 backdrop-blur">
-        <div class="grid grid-cols-3 gap-4 text-center">
-          <template x-for="i in ['file-text','calendar-check','bar-chart-3','mail','folder-lock','users']"><div class="rounded-xl bg-white/10 py-6 flex justify-center"><i :data-lucide="i" class="w-8 h-8 text-gold"></i></div></template>
+
+    <div class="lg:col-span-6 animate-panel" style="animation-delay:.12s">
+      <div class="relative max-w-lg mx-auto lg:ml-auto pt-4 pl-2 sm:pl-5">
+        <div class="float-badge animate-float absolute top-0 left-0 z-10 bg-white/95 backdrop-blur rounded-2xl shadow-xl border border-skyDeep/40 px-4 py-2.5 flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-accent border border-accentBorder flex items-center justify-center dark-ink-keep shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </span>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold text-ink leading-tight" x-text="t('heroFloatTitle')"></p>
+            <p class="text-[11px] text-slate-600 mt-0.5" x-text="t('heroFloatSub')"></p>
+          </div>
         </div>
-        <div class="mt-4 h-2 rounded bg-white/20"><div class="h-2 w-2/3 rounded bg-gold"></div></div>
+
+        <a href="https://share.google/2iNGVeHNxMUuQ0zbC" target="_blank" rel="noopener"
+           class="card-3d block relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/90 dark:border-sky-400/35 bg-gradient-to-br from-[#17467A] via-[#2563A6] to-[#468BA6] aspect-[4/3] group">
+          <img :src="heroBuildingPhoto()"
+               :alt="t('heroBuildingTitle')"
+               referrerpolicy="no-referrer"
+               @error="handleHeroImgErr($event)"
+               class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-900/50 to-transparent p-4 sm:p-6 flex items-end justify-between gap-3">
+            <div>
+              <p class="text-sm sm:text-lg font-extrabold text-white leading-tight" x-text="t('heroBuildingTitle')"></p>
+              <p class="text-[11px] sm:text-xs text-white/85 mt-1" x-text="t('heroBuildingSub')"></p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white/95 dark-ink-keep font-extrabold text-xs leading-tight text-center shadow-md shrink-0 group-hover:bg-accent transition">
+              D4<br>S.Tr.
+            </span>
+          </div>
+        </a>
       </div>
     </div>
+  </div>
+
+  <!-- Wave Divider Bawah Hero -->
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 leading-none">
+    <svg viewBox="0 0 1440 54" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-7 md:h-11 block">
+      <path d="M0 24C240 54 480 54 720 26C960 -2 1200 2 1440 30V54H0V24Z" :fill="dark ? '#070E1A' : '#F4FAFC'"/>
+    </svg>
   </div>
 </section>
 
 <!-- LOADING / ERROR -->
-<div x-show="loading" class="text-center py-10 text-slate-500" x-text="t('loading')"></div>
-<div x-show="err" class="max-w-xl mx-auto my-10 p-4 rounded-xl bg-red-50 text-red-700 text-center" x-text="t('err')"></div>
+<div x-show="loading" class="text-center py-10 text-ink/70 font-medium flex items-center justify-center gap-2">
+  <span class="w-4 h-4 rounded-full border-2 border-skyMid border-t-transparent animate-spin"></span>
+  <span x-text="t('loading')"></span>
+</div>
+<div x-show="err" class="max-w-xl mx-auto my-10 p-4 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-700 text-red-700 dark:text-red-200 text-center">
+  <p x-text="t('err')"></p>
+  <p x-show="errMsg" x-text="errMsg" class="mt-1 text-xs font-mono opacity-85"></p>
+</div>
 
 <!-- PROFIL -->
-<section id="profil" class="max-w-6xl mx-auto px-4 py-14">
-  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_profil')"></h2>
-  <div class="mt-6 flex flex-wrap gap-2">
-    <template x-for="p in d.Profil" :key="p.Kunci"><button class="pill" :class="tab==p.Kunci&&'on'" @click="tab=p.Kunci" x-text="f(p,'Judul')"></button></template>
-  </div>
-  <template x-for="p in d.Profil" :key="p.Kunci">
-    <div x-show="tab==p.Kunci" class="card mt-5 p-6 md:p-8">
-      <h3 class="text-xl font-semibold text-navy" x-text="f(p,'Judul')"></h3>
-      <template x-if="String(f(p,'Isi')).includes('|')"><ul class="mt-4 space-y-3 max-w-3xl"><template x-for="li in String(f(p,'Isi')).split('|')"><li class="flex gap-3"><i data-lucide="check-circle-2" class="text-gold shrink-0"></i><span x-text="li"></span></li></template></ul></template>
-      <template x-if="!String(f(p,'Isi')).includes('|')"><p class="mt-4 max-w-3xl leading-relaxed" x-text="f(p,'Isi')"></p></template>
+<section id="profil" :class="flash==='profil' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-mist via-white to-skySoft/45">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-dots opacity-65"></div>
+  <div class="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-6 w-72 h-72 rounded-full bg-accent/55 dark:bg-amber-300/10 blur-3xl animate-orb" style="animation-delay:2.5s"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_profil')"></h2>
     </div>
-  </template>
-  <p class="mt-3 text-xs text-slate-500" x-text="t('verify')"></p>
+    <div class="reveal mt-6 flex flex-wrap gap-2">
+      <template x-for="(p,idx) in d.Profil" :key="p.Kunci || idx">
+        <button type="button" class="pill" :class="tab==(p.Kunci || idx)&&'on'" @click="tab=(p.Kunci || idx)" x-text="f(p,'Tab') || f(p,'Kategori') || f(p,'Judul')"></button>
+      </template>
+    </div>
+    <template x-for="(p,idx) in d.Profil" :key="p.Kunci || idx">
+      <div x-show="tab==(p.Kunci || idx)" class="card card-3d animate-panel mt-5 p-6 md:p-8 border-t-4 border-t-skyMain dark:border-t-sky-400">
+        <h3 class="text-xl font-bold text-ink" x-text="f(p,'Judul')"></h3>
+        <template x-if="lines(f(p,'Isi')).length > 1">
+          <ul class="mt-4 space-y-3 max-w-3xl">
+            <template x-for="li in lines(f(p,'Isi'))">
+              <li class="flex gap-3 text-slate-700 items-start group">
+                <span class="w-6 h-6 rounded-full bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 mt-0.5 transition-transform group-hover:scale-110">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span x-text="li"></span>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template x-if="lines(f(p,'Isi')).length <= 1">
+          <p class="mt-4 max-w-3xl leading-relaxed text-slate-700" x-text="f(p,'Isi')"></p>
+        </template>
+      </div>
+    </template>
+  </div>
 </section>
 
 <!-- KURIKULUM -->
-<section id="kurikulum" class="bg-white border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-14">
-    <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kurikulum')"></h2><span class="badge" x-text="t('ill')"></span></div>
-    <div class="mt-6 flex flex-wrap gap-2">
-      <template x-for="s in 8" :key="s"><button class="pill" :class="sem==s&&'on'" @click="sem=s" x-text="t('sem')+' '+s"></button></template>
+<section id="kurikulum" :class="flash==='kurikulum' && 'section-flash'" class="sec-soft relative overflow-hidden bg-gradient-to-br from-skySoft via-[#DFF1F8] to-skySoft border-y border-skyMain">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-grid opacity-60"></div>
+  <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[34rem] h-64 rounded-full bg-white/60 dark:bg-sky-500/10 blur-3xl animate-orb"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal flex flex-wrap items-center gap-3">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_kurikulum')"></h2>
+      <span class="badge" x-text="t('vokasiBadge')"></span>
+    </div>
+    <div class="reveal mt-6 flex flex-wrap gap-2">
+      <template x-for="s in availableSemesters()" :key="s">
+        <button type="button" class="pill" :class="sem==s&&'on'" @click="sem=s" x-text="t('sem')+' '+s"></button>
+      </template>
     </div>
     <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <template x-for="c in courses()" :key="c.Matkul_ID">
-        <div class="card p-5">
-          <span class="text-xs px-2 py-0.5 rounded-full" :class="catCls[c.Kode]" x-text="f(c,'Kategori')"></span>
-          <h3 class="mt-3 font-semibold text-navy" x-text="f(c,'Matkul')"></h3>
-          <p class="mt-2 text-sm text-slate-600"><span x-text="c.SKS"></span> <span x-text="t('sks')"></span></p>
+      <template x-for="(c,idx) in courses()" :key="(c.Matkul_ID || '') + '_' + sem + '_' + idx">
+        <div class="card card-3d animate-panel p-5 flex flex-col justify-between" :style="'animation-delay:'+(idx*40)+'ms'">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="badge" x-show="courseCategory(c)" x-text="courseCategory(c)"></span>
+              <span class="badge ml-auto"><span x-text="c.SKS"></span> <span x-text="t('sks')"></span></span>
+            </div>
+            <h3 class="mt-3 font-bold text-ink" x-text="f(c,'Matkul')"></h3>
+            <p class="mt-2 text-xs text-slate-600 leading-relaxed" x-show="f(c,'Kompetensi')" x-text="f(c,'Kompetensi')"></p>
+          </div>
         </div>
       </template>
     </div>
-    <p class="mt-4 text-sm font-semibold text-royal"><span x-text="t('total')"></span>: <span x-text="totalSks()"></span> <span x-text="t('sks')"></span> <span class="font-normal text-slate-500" x-text="t('sample')"></span></p>
+    <p class="reveal mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent border border-accentBorder text-sm font-bold dark-ink-keep shadow-sm">
+      <i data-lucide="layers" class="w-4 h-4 text-skyMid"></i>
+      <span><span x-text="t('total')"></span>: <span x-text="totalSks()"></span> <span x-text="t('sks')"></span></span>
+    </p>
 
     <!-- Learning Journey -->
-    <div class="mt-14">
-      <div class="flex flex-wrap items-center gap-3"><h3 class="text-xl font-bold text-navy" x-text="t('journey')"></h3><span class="badge" x-text="t('ill')"></span></div>
+    <div class="reveal mt-14" x-show="jy.length">
+      <div class="flex flex-wrap items-center gap-3">
+        <h3 class="text-xl font-bold text-ink" x-text="t('journey')"></h3>
+      </div>
       <div class="mt-6 relative">
-        <div class="absolute left-0 right-0 top-6 h-1 bg-slate-200 hidden md:block"></div>
-        <div class="absolute left-0 top-6 h-1 bg-gold hidden md:block transition-all duration-500" :style="'width:'+(jy.length>1?step/(jy.length-1)*100:0)+'%'"></div>
+        <div class="absolute left-0 right-0 top-6 h-1.5 rounded-full bg-white/90 dark:bg-slate-800 hidden md:block"></div>
+        <div class="absolute left-0 top-6 h-1.5 rounded-full bg-gradient-to-r from-skyMid via-sky-400 to-amber-300 hidden md:block transition-all duration-500" :style="'width:'+(jy.length>1?step/(jy.length-1)*100:0)+'%'"></div>
         <ol class="relative grid md:grid-cols-5 gap-3">
           <template x-for="(j,i) in jy" :key="i">
-            <li><button class="w-full text-left md:text-center" @click="step=i">
-              <span class="w-12 h-12 rounded-full flex items-center justify-center border-2 md:mx-auto mb-2 transition" :class="i<=step?'bg-gold border-gold text-navy':'bg-white border-slate-300 text-slate-400'"><i :data-lucide="j.Ikon"></i></span>
-              <span class="text-sm font-semibold" :class="i==step?'text-navy':'text-slate-500'" x-text="f(j,'Judul')"></span>
-            </button></li>
+            <li>
+              <button type="button" class="w-full text-left md:text-center cursor-pointer group" @click="step=i">
+                <span class="w-12 h-12 rounded-full flex items-center justify-center border-2 md:mx-auto mb-2 transition-all duration-300 group-hover:scale-110"
+                      :class="i<=step?'bg-accent border-accentBorder dark-ink-keep shadow-md':'bg-white dark:bg-slate-800 border-skyDeep/50 dark:border-slate-600 text-slate-400'">
+                  <i :data-lucide="j.Ikon" class="w-5 h-5"></i>
+                </span>
+                <span class="text-sm font-semibold block transition-colors" :class="i==step?'text-ink font-bold':'text-slate-600'" x-text="f(j,'Judul')"></span>
+              </button>
+            </li>
           </template>
         </ol>
       </div>
-      <div class="card mt-6 p-6" x-show="jy.length"><p x-text="jy[step] ? f(jy[step],'Isi') : ''"></p></div>
+      <div class="card card-3d mt-6 p-6 border-l-4 border-l-skyMid dark:border-l-sky-400">
+        <p class="text-slate-700 leading-relaxed" x-text="jy[step] ? f(jy[step],'Isi') : ''"></p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- KARIER -->
-<section id="karier" class="max-w-6xl mx-auto px-4 py-14">
-  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_karier')"></h2>
-  <p class="mt-2 text-slate-600" x-text="t('careerHint')"></p>
-  <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-    <template x-for="(k,i) in d.Karier" :key="k.Judul">
-      <button class="card p-5 text-left" :class="job===i&&'border-gold'" @click="job=(job===i?null:i)">
-        <span class="w-10 h-10 rounded-lg bg-navy text-gold flex items-center justify-center"><i :data-lucide="k.Ikon"></i></span>
-        <h3 class="mt-3 font-semibold text-navy" x-text="k.Judul"></h3>
-        <div x-show="job===i" class="mt-3 text-sm">
-          <p class="text-slate-600" x-text="f(k,'Deskripsi')"></p>
-          <div class="mt-3 flex flex-wrap gap-1"><template x-for="c in String(f(k,'Kompetensi')).split(',')"><span class="px-2 py-0.5 rounded-full bg-blue-50 text-royal text-xs" x-text="c.trim()"></span></template></div>
-        </div>
-      </button>
-    </template>
+<section id="karier" :class="flash==='karier' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-white via-mist to-skySoft/40">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-diagonal opacity-75"></div>
+  <div class="pointer-events-none absolute -right-24 top-12 w-80 h-80 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+  <div class="pointer-events-none absolute -left-20 bottom-6 w-72 h-72 rounded-full bg-accent/50 dark:bg-amber-300/10 blur-3xl animate-orb" style="animation-delay:3s"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_karier')"></h2>
+      <p class="mt-2 text-slate-600" x-text="t('careerHint')"></p>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <template x-for="(k,i) in d.Karier" :key="(k.Judul_ID || '') + '_' + i">
+        <button type="button" class="card card-3d reveal p-5 text-left cursor-pointer flex flex-col justify-between" :class="job===i&&'border-skyMid dark:border-sky-400 ring-2 ring-skyMain dark:ring-sky-400/40'" @click="job=(job===i?null:i)">
+          <div class="w-full">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="card-icon-wrap w-10 h-10 rounded-xl bg-accent dark-ink-keep flex items-center justify-center border border-accentBorder shadow-sm shrink-0">
+                <i :data-lucide="k.Ikon" class="w-5 h-5"></i>
+              </span>
+              <span class="badge text-[10px]" x-show="f(k,'Kategori')" x-text="f(k,'Kategori')"></span>
+            </div>
+            <div class="mt-3 flex items-start justify-between gap-2">
+              <h3 class="font-bold text-ink" x-text="f(k,'Judul') || k.Judul"></h3>
+              <span class="w-6 h-6 rounded-full bg-skySoft text-skyMid dark:text-sky-300 flex items-center justify-center text-xs font-bold shrink-0 transition-transform duration-200" :class="job===i && 'rotate-180 bg-accent dark-ink-keep'">
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+              </span>
+            </div>
+            <div x-show="job===i" x-transition class="mt-3 text-sm">
+              <p class="text-slate-600 leading-relaxed" x-text="f(k,'Deskripsi')"></p>
+              <div class="mt-3 flex flex-wrap gap-1.5" x-show="f(k,'Kompetensi')">
+                <template x-for="c in String(f(k,'Kompetensi')).split(',')">
+                  <span class="px-2.5 py-0.5 rounded-full bg-accent border border-accentBorder dark-ink-keep text-xs font-semibold" x-text="c.trim()"></span>
+                </template>
+              </div>
+            </div>
+          </div>
+        </button>
+      </template>
+    </div>
   </div>
 </section>
 
 <!-- FASILITAS -->
-<section id="fasilitas" class="bg-white border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-14">
-    <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_fasilitas')"></h2>
-    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <template x-for="x in d.Fasilitas" :key="x.Nama_EN">
-        <div class="card overflow-hidden">
-          <div class="h-32 bg-gradient-to-br from-royal to-navy flex items-center justify-center bg-cover bg-center" :style="x.Gambar?'background-image:url('+x.Gambar+')':''"><i :data-lucide="x.Ikon" class="w-10 h-10 text-gold" x-show="!x.Gambar"></i></div>
-          <div class="p-4"><span class="badge" x-text="t('ill')"></span><h3 class="mt-2 font-semibold text-navy" x-text="f(x,'Nama')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(x,'Deskripsi')"></p></div>
+<section id="fasilitas" :class="flash==='fasilitas' && 'section-flash'" class="sec-soft relative overflow-hidden bg-gradient-to-br from-skySoft via-[#E2F3F9] to-mist border-y border-skyMain">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-dots opacity-65"></div>
+  <div class="pointer-events-none absolute -bottom-24 right-12 w-96 h-96 rounded-full bg-skyMain/30 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_fasilitas')"></h2>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <template x-for="(x,idx) in d.Fasilitas" :key="idx">
+        <div class="card card-3d reveal overflow-hidden group">
+          <div class="h-48 bg-gradient-to-br from-skyMain to-skySoft dark:from-slate-800 dark:to-slate-900 flex items-center justify-center overflow-hidden relative">
+            <img x-show="x.Gambar" :src="normalizeImgUrl(x.Gambar)" :alt="f(x,'Nama')"
+                 referrerpolicy="no-referrer"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                 onerror="this.style.display='none'">
+            <span class="card-icon-wrap w-14 h-14 rounded-2xl bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shadow-sm" x-show="!x.Gambar">
+              <i :data-lucide="x.Ikon" class="w-7 h-7"></i>
+            </span>
+            <span class="badge absolute top-3 left-3 shadow-sm" x-show="f(x,'Kategori')" x-text="f(x,'Kategori')"></span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-bold text-ink" x-text="f(x,'Nama')"></h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed" x-text="f(x,'Deskripsi')"></p>
+          </div>
         </div>
       </template>
     </div>
@@ -162,126 +679,629 @@
 </section>
 
 <!-- KEGIATAN -->
-<section id="kegiatan" class="max-w-6xl mx-auto px-4 py-14">
-  <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kegiatan')"></h2><span class="badge" x-text="t('ill')"></span></div>
-  <div class="mt-6 grid md:grid-cols-3 gap-4">
-    <template x-for="a in d.Aktivitas.filter(x=>x.Tipe=='Kegiatan')" :key="a.Judul_EN">
-      <div class="card p-5"><i :data-lucide="a.Ikon" class="text-gold"></i><h3 class="mt-2 font-semibold text-navy" x-text="f(a,'Judul')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(a,'Isi')"></p></div>
-    </template>
+<section id="kegiatan" :class="flash==='kegiatan' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-white via-mist to-skySoft/35">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-grid opacity-55"></div>
+  <div class="pointer-events-none absolute top-16 -left-24 w-80 h-80 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+  <div class="pointer-events-none absolute bottom-10 -right-20 w-72 h-72 rounded-full bg-accent/55 dark:bg-amber-300/10 blur-3xl animate-orb" style="animation-delay:2s"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal flex flex-wrap items-center gap-3">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_kegiatan')"></h2>
+    </div>
+    <div class="mt-6 grid md:grid-cols-3 gap-5">
+      <template x-for="(a,idx) in activities()" :key="idx">
+        <div class="card card-3d reveal overflow-hidden flex flex-col justify-between group">
+          <div>
+            <template x-if="isImg(a.Dokumentasi)">
+              <div class="h-44 bg-skySoft overflow-hidden">
+                <img :src="normalizeImgUrl(a.Dokumentasi)" :alt="f(a,'Judul')" referrerpolicy="no-referrer" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+              </div>
+            </template>
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                <span class="badge" x-text="f(a,'Kategori') || t('activityFallback')"></span>
+                <span x-show="f(a,'Tanggal')" x-text="f(a,'Tanggal')"></span>
+              </div>
+              <div class="mt-3 flex items-start gap-2.5">
+                <span class="card-icon-wrap w-8 h-8 rounded-lg bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0">
+                  <i :data-lucide="a.Ikon" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-bold text-ink" x-text="f(a,'Judul')"></h3>
+              </div>
+              <p class="mt-2 text-sm text-slate-600 leading-relaxed" x-text="f(a,'Isi')"></p>
+            </div>
+          </div>
+          <div class="px-5 pb-5" x-show="a.Dokumentasi && !isImg(a.Dokumentasi)">
+            <a :href="a.Dokumentasi" target="_blank" rel="noopener" class="btn text-xs py-2 px-3">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span x-text="t('viewDoc')"></span>
+            </a>
+          </div>
+        </div>
+      </template>
+    </div>
   </div>
 </section>
 
-<!-- TESTIMONI -->
-<section id="testimoni" class="bg-navy text-white">
-  <div class="max-w-6xl mx-auto px-4 py-14">
-    <div class="flex flex-wrap items-center gap-3"><h2 class="text-2xl md:text-3xl font-bold" x-text="t('n_testimoni')"></h2><span class="badge" x-text="t('ill')"></span></div>
-    <div class="mt-6 grid md:grid-cols-3 gap-4">
-      <template x-for="x in d.Testimoni" :key="x.Nama">
-        <figure class="rounded-2xl bg-white/10 border border-white/20 p-5"><blockquote x-text="f(x,'Kutipan')"></blockquote><figcaption class="mt-3 text-sm text-gold" x-text="x.Nama+' - '+f(x,'Peran')"></figcaption></figure>
+<!-- TESTIMONI / CERITA MAHASISWA & PENGALAMAN PROJECT -->
+<section id="testimoni" :class="flash==='testimoni' && 'section-flash'" class="sec-accent relative overflow-hidden bg-gradient-to-br from-[#97CCE0] via-skyMain to-[#CBEAF4] border-y border-skyDeep text-ink">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-dots opacity-50"></div>
+  <div class="pointer-events-none absolute -top-20 right-1/4 w-80 h-80 rounded-full bg-accent/45 dark:bg-sky-400/15 blur-3xl animate-orb"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal flex flex-wrap items-center gap-3">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('storyTitle')"></h2>
+      <span class="badge" x-text="t('ill')"></span>
+    </div>
+    <p class="reveal mt-2 text-ink/85 max-w-2xl" x-text="t('storySub')"></p>
+
+    <!-- Filter Cerita Mahasiswa -->
+    <div class="reveal mt-5 flex flex-wrap gap-2" x-show="hasTestimoni() && hasPengalaman()">
+      <button type="button" class="pill" :class="storyFilter==='all'&&'on'" @click="storyFilter='all'" x-text="t('filterAll')"></button>
+      <button type="button" class="pill" :class="storyFilter==='testimoni'&&'on'" @click="storyFilter='testimoni'" x-text="t('filterTestimoni')"></button>
+      <button type="button" class="pill" :class="storyFilter==='pengalaman'&&'on'" @click="storyFilter='pengalaman'" x-text="t('filterExp')"></button>
+    </div>
+
+    <div class="mt-6 grid md:grid-cols-2 gap-5">
+      <template x-for="(x,idx) in filteredStories()" :key="idx + '_' + storyFilter + '_' + lang">
+        <figure class="card card-3d animate-panel overflow-hidden flex flex-col justify-between border-t-4 border-t-skyMid dark:border-t-sky-400">
+          <div>
+            <template x-if="isImg(x.Dokumentasi)">
+              <div class="h-44 bg-skySoft overflow-hidden">
+                <img :src="normalizeImgUrl(x.Dokumentasi)" :alt="f(x,'Judul') || x.Nama" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+              </div>
+            </template>
+
+            <div class="p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="card-icon-wrap w-8 h-8 rounded-lg bg-accent border border-accentBorder dark-ink-keep inline-flex items-center justify-center shrink-0">
+                  <i :data-lucide="storyFilter==='pengalaman' ? 'folder-kanban' : 'quote'" class="w-4 h-4"></i>
+                </span>
+                <span class="badge" x-text="storyBadgeLabel(x)"></span>
+              </div>
+
+              <!-- Judul Project / Topik jika ada -->
+              <h3 class="font-bold text-base text-ink" x-show="f(x,'Judul')" x-text="f(x,'Judul')"></h3>
+
+              <!-- 1. Testimoni Mahasiswa (Testimoni_Mahasiswa_IN / Testimoni_Mahasiswa_EN) -->
+              <div x-show="(storyFilter==='all' || storyFilter==='testimoni') && f(x,'Testimoni')"
+                   class="p-4 rounded-xl bg-accent/45 dark:bg-amber-300/10 border border-accentBorder/80 dark:border-amber-300/25 space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-ink dark:text-amber-200 flex items-center gap-1.5">
+                  <i data-lucide="message-square-quote" class="w-3.5 h-3.5"></i>
+                  <span x-text="t('lblTestimoni')"></span>
+                </p>
+                <blockquote class="text-slate-700 leading-relaxed text-sm" x-text="'\u201C' + f(x,'Testimoni') + '\u201D'"></blockquote>
+              </div>
+
+              <!-- 2. Pengalaman Belajar (ID / EN) -->
+              <div x-show="(storyFilter==='all' || storyFilter==='pengalaman') && f(x,'Belajar')" class="space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-skyMid dark:text-sky-300 flex items-center gap-1.5">
+                  <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                  <span x-text="t('lblBelajar')"></span>
+                </p>
+                <p class="text-slate-700 leading-relaxed text-sm" x-text="f(x,'Belajar')"></p>
+              </div>
+
+              <!-- 3. Pengalaman Mengikuti Praktik/Proyek (ID / EN) -->
+              <div x-show="(storyFilter==='all' || storyFilter==='pengalaman') && f(x,'Project')"
+                   class="p-4 rounded-xl bg-skySoft/75 dark:bg-slate-800/75 border border-skyDeep/35 dark:border-sky-400/20 space-y-1.5">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-skyMid dark:text-sky-300 flex items-center gap-1.5">
+                  <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                  <span x-text="t('lblProject')"></span>
+                </p>
+                <p class="text-slate-700 leading-relaxed text-sm" x-text="f(x,'Project')"></p>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="px-6 pb-6 pt-3 border-t border-skySoft flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-ink" x-text="x.Nama || f(x,'Nama')"></p>
+              <p class="mt-1 inline-block px-2.5 py-0.5 rounded-full bg-accent border border-accentBorder text-xs font-semibold dark-ink-keep" x-show="f(x,'Peran')" x-text="f(x,'Peran')"></p>
+              <p class="mt-1.5 text-[11px] text-slate-500" x-show="f(x,'Keterangan')" x-text="f(x,'Keterangan')"></p>
+            </div>
+            <div x-show="x.Dokumentasi && !isImg(x.Dokumentasi)">
+              <a :href="x.Dokumentasi" target="_blank" rel="noopener" class="btn text-xs py-1.5 px-3">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span x-text="t('viewDoc')"></span>
+              </a>
+            </div>
+          </figcaption>
+        </figure>
       </template>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="max-w-3xl mx-auto px-4 py-14">
-  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_faq')"></h2>
-  <div class="mt-6 space-y-3">
-    <template x-for="(q,i) in d.FAQ" :key="i">
-      <div class="card">
-        <button class="w-full flex justify-between gap-3 p-4 text-left font-semibold text-navy" @click="faq=(faq===i?null:i)" :aria-expanded="faq===i"><span x-text="f(q,'Q')"></span><span class="text-gold font-bold" x-text="faq===i?'-':'+'"></span></button>
-        <p x-show="faq===i" class="px-4 pb-4 text-slate-600" x-text="f(q,'A')"></p>
-      </div>
-    </template>
+<section id="faq" :class="flash==='faq' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-mist via-white to-skySoft/45">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-diagonal opacity-65"></div>
+  <div class="pointer-events-none absolute top-1/2 -translate-y-1/2 left-10 w-72 h-72 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+  <div class="pointer-events-none absolute top-10 right-10 w-64 h-64 rounded-full bg-accent/55 dark:bg-amber-300/10 blur-3xl animate-orb" style="animation-delay:3s"></div>
+
+  <div class="relative max-w-3xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_faq')"></h2>
+    </div>
+    <div class="mt-6 space-y-3">
+      <template x-for="(q,i) in d.FAQ" :key="i">
+        <div class="card reveal" :class="faq===i && 'border-skyMid dark:border-sky-400 ring-1 ring-skyMain dark:ring-sky-400/35'">
+          <button type="button" class="w-full flex justify-between items-center gap-3 p-4 text-left font-bold text-ink cursor-pointer" @click="faq=(faq===i?null:i)" :aria-expanded="faq===i">
+            <span x-text="f(q,'Q')"></span>
+            <span class="w-7 h-7 rounded-full bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 font-bold transition-transform duration-200" :class="faq===i && 'rotate-45'" x-text="'+'"></span>
+          </button>
+          <div x-show="faq===i" x-transition class="px-4 pb-4 text-slate-600 leading-relaxed border-t border-skySoft/80 pt-3">
+            <p x-text="f(q,'A')"></p>
+          </div>
+        </div>
+      </template>
+    </div>
   </div>
 </section>
 
-<!-- PENDAFTARAN -->
-<section id="daftar" class="bg-white border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-14">
-    <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_daftar')"></h2>
-    <ol class="mt-6 grid md:grid-cols-4 gap-4">
-      <template x-for="s in d.Pendaftaran" :key="s.Urutan">
-        <li class="card p-5"><span class="w-8 h-8 rounded-full bg-gold text-navy font-bold flex items-center justify-center" x-text="s.Urutan"></span><h3 class="mt-3 font-semibold text-navy" x-text="f(s,'Langkah')"></h3><p class="mt-1 text-sm text-slate-600" x-text="f(s,'Detail')"></p></li>
+<!-- PENDAFTARAN + LOKASI & KONTAK RESMI -->
+<section id="daftar" :class="flash==='daftar' && 'section-flash'" class="sec-soft relative overflow-hidden bg-gradient-to-br from-skySoft via-[#E3F3F9] to-mist border-y border-skyMain">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-grid opacity-60"></div>
+  <div class="pointer-events-none absolute -top-20 right-16 w-80 h-80 rounded-full bg-accent/50 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+
+  <div class="relative max-w-6xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_daftar')"></h2>
+    </div>
+    <ol class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <template x-for="(s,idx) in d.Pendaftaran" :key="s.Urutan || idx">
+        <li class="card card-3d reveal p-6 flex flex-col justify-between group">
+          <div>
+            <span class="card-icon-wrap w-10 h-10 rounded-full bg-accent border border-accentBorder dark-ink-keep font-extrabold flex items-center justify-center shadow-sm" x-text="s.Urutan || (idx+1)"></span>
+            <h3 class="mt-3 font-bold text-ink" x-text="f(s,'Langkah')"></h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed" x-text="f(s,'Detail')"></p>
+          </div>
+          <div class="mt-4" x-show="s.Link">
+            <a :href="s.Link" target="_blank" rel="noopener" class="btn text-xs py-2 px-3">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span x-text="t('officialPortal')"></span>
+            </a>
+          </div>
+        </li>
       </template>
     </ol>
+
+    <!-- LOKASI KAMPUS & LAYANAN INFORMASI RESMI -->
+    <div class="reveal mt-10 card p-6 md:p-8 border-t-4 border-t-skyMid dark:border-t-sky-400">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-skySoft">
+        <div>
+          <span class="badge" x-text="t('campusBadge')"></span>
+          <h3 class="mt-2 text-xl md:text-2xl font-extrabold text-ink" x-text="t('campusTitle')"></h3>
+        </div>
+        <a href="https://share.google/2iNGVeHNxMUuQ0zbC" target="_blank" rel="noopener" class="btn text-xs py-2.5 px-4">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span x-text="t('openMaps')"></span>
+        </a>
+      </div>
+
+      <div class="mt-6 grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+          <div class="flex gap-3.5 items-start">
+            <span class="w-10 h-10 rounded-xl bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h4 class="font-bold text-sm text-ink" x-text="t('addrLabel')"></h4>
+              <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                Fakultas Vokasi Universitas Airlangga, KAMPUS B FAKULTAS VOKASI, Jl. Unair Jl. Dharmawangsa Dalam Selatan No.28 – 30, Airlangga, Kec. Gubeng, Surabaya, Jawa Timur 60286
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 items-start">
+            <span class="w-10 h-10 rounded-xl bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h4 class="font-bold text-sm text-ink" x-text="t('emailPhoneLabel')"></h4>
+              <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                <a href="mailto:info@vokasi.unair.ac.id" class="underline hover:text-skyMid dark:hover:text-sky-300 font-medium">info@vokasi.unair.ac.id</a> /
+                <a href="mailto:info@ppmb.unair.ac.id" class="underline hover:text-skyMid dark:hover:text-sky-300 font-medium">info@ppmb.unair.ac.id</a>
+              </p>
+              <p class="mt-1 text-sm text-slate-600">
+                <span class="font-semibold" x-text="t('telPrefix')"></span>: (031) 5914042, (031) 5914043, (031) 5915551
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 items-start">
+            <span class="w-10 h-10 rounded-xl bg-accent border border-accentBorder dark-ink-keep flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </span>
+            <div>
+              <h4 class="font-bold text-sm text-ink" x-text="t('waLabel')"></h4>
+              <p class="mt-1 text-sm font-semibold text-ink">+62 851-5967-0708</p>
+              <p class="text-xs text-slate-500" x-text="t('waNote')"></p>
+              <a href="https://wa.me/6285159670708" target="_blank" rel="noopener" class="btn text-xs py-1.5 px-3 mt-2.5">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span x-text="t('waBtn')"></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-skySoft">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500" x-text="t('officialLinksTitle')"></p>
+            <div class="mt-2.5 flex flex-wrap gap-2">
+              <a href="https://vokasi.unair.ac.id" target="_blank" rel="noopener" class="pill text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-3.5 h-3.5"></i> Web Vokasi UNAIR
+              </a>
+              <a href="https://ppmb.unair.ac.id" target="_blank" rel="noopener" class="pill text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> PPMB UNAIR
+              </a>
+              <a href="https://hebat.elearning.unair.ac.id" target="_blank" rel="noopener" class="pill text-xs py-1.5 px-3 inline-flex items-center gap-1.5">
+                <i data-lucide="laptop" class="w-3.5 h-3.5"></i> HEBAT E-Learning
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col">
+          <div class="w-full h-72 sm:h-80 lg:flex-1 min-h-[290px] rounded-xl overflow-hidden border border-skyDeep/60 dark:border-sky-400/30 bg-skySoft relative shadow-inner">
+            <iframe
+              title="Peta Lokasi Fakultas Vokasi Universitas Airlangga Kampus B"
+              src="https://maps.google.com/maps?q=Fakultas%20Vokasi%20Universitas%20Airlangga%20Kampus%20B%20Surabaya&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              class="map-frame w-full h-full border-0 transition"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Kampus B UNAIR • Jl. Dharmawangsa Dalam Selatan No. 28–30, Gubeng, Surabaya</span>
+            <a href="https://share.google/2iNGVeHNxMUuQ0zbC" target="_blank" rel="noopener" class="font-bold text-ink underline hover:text-skyMid dark:hover:text-sky-300 inline-flex items-center gap-1">
+              <span x-text="t('openMaps')"></span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- KONTAK -->
-<section id="kontak" class="max-w-3xl mx-auto px-4 py-14">
-  <h2 class="text-2xl md:text-3xl font-bold text-navy" x-text="t('n_kontak')"></h2>
-  <p class="mt-2 text-slate-600" x-text="t('contactHint')"></p>
-  <div class="card mt-6 p-6" x-show="!sent">
-    <div class="grid sm:grid-cols-2 gap-4">
-      <label class="text-sm">* <span x-text="t('fName')"></span><input x-model="form.nama" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" autocomplete="name"></label>
-      <label class="text-sm">* Email<input x-model="form.email" type="email" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" autocomplete="email"></label>
-      <label class="text-sm"><span x-text="t('fPhone')"></span><input x-model="form.telepon" type="tel" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
-      <label class="text-sm"><span x-text="t('fSchool')"></span><input x-model="form.asal" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></label>
-      <label class="text-sm sm:col-span-2"><span x-text="t('fRole')"></span>
-        <select x-model="form.peran" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white">
-          <template x-for="r in ['r1','r2','r3','r4']"><option :value="t(r)" x-text="t(r)"></option></template>
-        </select></label>
-      <label class="text-sm sm:col-span-2">* <span x-text="t('fMsg')"></span><textarea x-model="form.pesan" rows="4" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea></label>
+<section id="kontak" :class="flash==='kontak' && 'section-flash'" class="sec-light relative overflow-hidden bg-gradient-to-b from-white via-mist to-skySoft/60">
+  <div class="pointer-events-none absolute inset-0 bg-pattern-dots opacity-55"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-72 rounded-full bg-skyMain/25 dark:bg-sky-500/15 blur-3xl animate-orb"></div>
+
+  <div class="relative max-w-3xl mx-auto px-4 py-16">
+    <div class="reveal">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-ink" x-text="t('n_kontak')"></h2>
+      <p class="mt-2 text-slate-600" x-text="t('contactHint')"></p>
     </div>
-    <p class="mt-3 text-sm text-red-600" x-show="formErr" x-text="formErr"></p>
-    <button @click="send()" :disabled="sending" class="btn mt-4 bg-navy text-white hover:bg-royal disabled:opacity-60"><i data-lucide="send"></i><span x-text="sending?t('sending'):t('send')"></span></button>
+    <div class="card reveal mt-6 p-6 md:p-8 border-t-4 border-t-skyMain dark:border-t-sky-400" x-show="!sent">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <label class="text-sm font-semibold text-ink">* <span x-text="t('fName')"></span>
+          <input x-model="form.nama" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition" autocomplete="name">
+        </label>
+        <label class="text-sm font-semibold text-ink">* Email
+          <input x-model="form.email" type="email" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition" autocomplete="email">
+        </label>
+        <label class="text-sm font-semibold text-ink"><span x-text="t('fPhone')"></span>
+          <input x-model="form.telepon" type="tel" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition">
+        </label>
+        <label class="text-sm font-semibold text-ink"><span x-text="t('fSchool')"></span>
+          <input x-model="form.asal" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition">
+        </label>
+        <label class="text-sm font-semibold text-ink sm:col-span-2"><span x-text="t('fRole')"></span>
+          <select x-model="form.peran" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition">
+            <template x-for="r in ['r1','r2','r3','r4']"><option :value="t(r)" x-text="t(r)"></option></template>
+          </select>
+        </label>
+        <label class="text-sm font-semibold text-ink sm:col-span-2">* <span x-text="t('fMsg')"></span>
+          <textarea x-model="form.pesan" rows="4" class="form-input mt-1 w-full rounded-lg border border-skyDeep/60 px-3 py-2.5 bg-white/90 focus:border-skyMid transition"></textarea>
+        </label>
+      </div>
+      <p class="mt-3 text-sm text-red-600 dark:text-red-400" x-show="formErr" x-text="formErr"></p>
+      <button type="button" @click="send()" :disabled="sending" class="btn mt-5 disabled:opacity-60">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span x-text="sending?t('sending'):t('send')"></span>
+      </button>
+    </div>
+    <div class="card animate-panel mt-6 p-6 text-center border-t-4 border-t-skyMain dark:border-t-sky-400" x-show="sent">
+      <span class="w-12 h-12 rounded-full bg-accent border border-accentBorder dark-ink-keep mx-auto flex items-center justify-center shadow-sm">
+        <i data-lucide="check" class="w-6 h-6"></i>
+      </span>
+      <p class="mt-3 font-bold text-ink" x-text="t('thanks')"></p>
+    </div>
   </div>
-  <div class="card mt-6 p-6 text-center" x-show="sent"><i data-lucide="check-circle-2" class="mx-auto w-10 h-10 text-gold"></i><p class="mt-2 font-semibold text-navy" x-text="t('thanks')"></p></div>
 </section>
 </main>
 
-<footer class="bg-navy text-slate-300 text-sm">
+<!-- TOMBOL KEMBALI KE ATAS -->
+<button type="button"
+        x-show="showTop"
+        x-transition
+        @click="go('top')"
+        aria-label="Kembali ke atas"
+        class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-accent border border-accentBorder dark-ink-keep shadow-xl flex items-center justify-center hover:bg-accentHover hover:-translate-y-1 transition cursor-pointer">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<footer class="site-footer bg-skyMain text-ink border-t border-skyDeep/60 text-sm transition-colors duration-300">
   <div class="max-w-6xl mx-auto px-4 py-8">
-    <p class="font-semibold text-white" x-text="t('footer')"></p>
-    <p class="mt-2" x-text="t('disclaimer')"></p>
+    <p class="font-extrabold" x-text="t('footer')"></p>
+    <p class="mt-2 text-ink/80" x-text="t('disclaimer')"></p>
   </div>
 </footer>
 
 <script>
+const HERO_DRIVE_ID = '1GQ8Y6SOvc0bhfiRqKQ_9dIe9hS8eYwY-';
+
 function app(){return{
-  lang:'id',menu:false,tab:'overview',sem:1,step:0,job:null,faq:null,loading:true,err:false,sent:false,sending:false,formErr:'',
+  lang:'id',dark:false,menu:false,tab:'overview',sem:1,step:0,job:null,faq:null,storyFilter:'all',activeNav:'',flash:'',_ft:null,
+  scrollPct:0,showTop:false,
+  loading:true,err:false,errMsg:'',sent:false,sending:false,formErr:'',
   nav:['profil','kurikulum','karier','fasilitas','kegiatan','testimoni','faq','daftar','kontak'],
-  catCls:{D:'bg-blue-100 text-blue-800',T:'bg-indigo-100 text-indigo-800',P:'bg-amber-100 text-amber-800',M:'bg-emerald-100 text-emerald-800'},
   d:{Profil:[],Kurikulum:[],Karier:[],Fasilitas:[],Aktivitas:[],Testimoni:[],FAQ:[],Pendaftaran:[]},
   form:{nama:'',email:'',telepon:'',asal:'',peran:'',pesan:''},
   T:{
    id:{n_profil:'Profil',n_kurikulum:'Kurikulum',n_karier:'Karier',n_fasilitas:'Fasilitas',n_kegiatan:'Kegiatan',n_testimoni:'Cerita Mahasiswa',n_faq:'FAQ',n_daftar:'Info Pendaftaran',n_kontak:'Hubungi Kami',
-    faculty:'Fakultas Vokasi, Universitas Airlangga',heroH:'Kuasai kantor digital. Siap kerja dari praktik nyata.',heroS:'Untuk siswa SMA/SMK, orang tua, dan guru BK: kenali program D-IV Manajemen Perkantoran Digital yang belajar lewat praktik, magang industri, dan proyek akhir terapan.',
-    cta1:'Jelajahi Kurikulum',cta2:'Info Pendaftaran',h1:'Dominan praktik',h2:'Magang industri',h3:'Proyek akhir terapan',
-    ill:'Konsep / Ilustrasi',sem:'Semester',sks:'SKS',total:'Total SKS contoh semester ini',sample:'(daftar mata kuliah contoh)',journey:'Perjalanan Belajar',
-    careerHint:'Ketuk kartu untuk melihat deskripsi dan kompetensi.',loading:'Memuat data...',err:'Data belum bisa dimuat. Pastikan setupDatabase() sudah dijalankan dan halaman dibuka lewat Web App.',
-    verify:'Teks profil adalah draf; ganti dengan naskah resmi program studi di Spreadsheet.',contactHint:'Tanyakan apa saja tentang program studi ini.',
+    darkMode:'Aktifkan Mode Gelap',lightMode:'Aktifkan Mode Terang',
+    faculty:'Fakultas Vokasi, Universitas Airlangga',
+    heroH:'D-IV Manajemen Perkantoran Digital',
+    heroTagline:'Kuasai kantor digital. Siap kerja dari praktik nyata.',
+    heroS:'Untuk siswa SMA/SMK, orang tua, dan guru BK: kenali program D-IV Manajemen Perkantoran Digital yang belajar lewat praktik, magang industri, dan proyek akhir terapan.',
+    cta1:'Jelajahi Kurikulum',cta2:'Info Pendaftaran',h1:'Min. 60% Praktik',h2:'Magang Industri',h3:'Gelar S.Tr.Ktr.',
+    heroFloatTitle:'Kurikulum Vokasi UNAIR',heroFloatSub:'Min. 60% Praktik • Gelar S.Tr.Ktr.',
+    heroBuildingTitle:'Gedung Fakultas Vokasi UNAIR',heroBuildingSub:'Dokumentasi resmi vokasi.unair.ac.id • Kampus B Surabaya',
+    storyTitle:'Cerita Mahasiswa & Pengalaman Project',
+    storySub:'Testimoni mahasiswa serta pengalaman nyata mengikuti praktik perkantoran digital dan project kolaboratif.',
+    filterAll:'Semua Cerita',filterTestimoni:'Testimoni Mahasiswa',filterExp:'Pengalaman Belajar & Project',
+    lblTestimoni:'Testimoni Mahasiswa',lblBelajar:'Pengalaman Belajar',lblProject:'Pengalaman Mengikuti Praktik & Proyek',
+    ill:'Testimoni & Project',vokasiBadge:'Kurikulum Vokasi UNAIR',sem:'Semester',sks:'SKS',total:'Total SKS semester ini',journey:'Perjalanan Belajar',activityFallback:'Aktivitas',
+    careerHint:'Ketuk kartu untuk melihat deskripsi dan kompetensi utama.',loading:'Memuat data dari Spreadsheet...',err:'Data belum bisa dimuat. Pastikan halaman dibuka melalui URL Web App Apps Script.',
+    viewDoc:'Lihat Dokumentasi',officialPortal:'Portal Resmi',
+    campusBadge:'Lokasi Kampus & Layanan Resmi',campusTitle:'Kampus B Fakultas Vokasi Universitas Airlangga',openMaps:'Buka di Google Maps',
+    addrLabel:'Alamat Resmi Program Studi',emailPhoneLabel:'Email & Telepon Resmi',telPrefix:'Telp',
+    waLabel:'WhatsApp Fakultas Vokasi UNAIR',waNote:'Chat Only • Jam Kerja Senin–Jumat',waBtn:'Chat via WhatsApp',officialLinksTitle:'Tautan Resmi Universitas Airlangga',
+    contactHint:'Tanyakan apa saja tentang Program Studi D-IV Manajemen Perkantoran Digital UNAIR.',
     fName:'Nama',fPhone:'Telepon',fSchool:'Asal sekolah',fRole:'Saya adalah',fMsg:'Pesan',r1:'Siswa SMA/SMK',r2:'Orang tua',r3:'Guru BK',r4:'Lainnya',
-    send:'Kirim pesan',sending:'Mengirim...',thanks:'Terima kasih! Pesan Anda sudah kami terima.',formBad:'Isi nama, email yang valid, dan pesan.',formFail:'Pesan gagal terkirim. Coba lagi.',
-    footer:'D-IV Manajemen Perkantoran Digital - Fakultas Vokasi, Universitas Airlangga',disclaimer:'Situs ini bersifat informatif. Bagian berlabel "Konsep / Ilustrasi" bukan klaim resmi. Jadwal, biaya, dan akreditasi mengikuti informasi resmi UNAIR.'},
+    send:'Kirim Pesan',sending:'Mengirim...',thanks:'Terima kasih! Pesan Anda sudah tersimpan di database kami.',formBad:'Isi nama, email yang valid, dan pesan.',formFail:'Pesan gagal terkirim. Coba lagi.',
+    footer:'D-IV Manajemen Perkantoran Digital - Fakultas Vokasi, Universitas Airlangga',disclaimer:'Situs ini bersifat informatif. Jadwal seleksi, biaya UKT, dan informasi resmi mengikuti portal resmi Universitas Airlangga.'},
    en:{n_profil:'Program',n_kurikulum:'Curriculum',n_karier:'Careers',n_fasilitas:'Facilities',n_kegiatan:'Activities',n_testimoni:'Student Stories',n_faq:'FAQ',n_daftar:'Admissions',n_kontak:'Contact Us',
-    faculty:'Faculty of Vocational Studies, Universitas Airlangga',heroH:'Master the digital office. Be job-ready through real practice.',heroS:'For high school and vocational students, parents, and counselors: discover the D-IV Digital Office Management program, built on practice, industry internship, and an applied final project.',
-    cta1:'Explore Curriculum',cta2:'Admission Info',h1:'Practice-dominant',h2:'Industry internship',h3:'Applied final project',
-    ill:'Concept / Illustration',sem:'Semester',sks:'credits',total:'Sample credits this semester',sample:'(sample course list)',journey:'Learning Journey',
-    careerHint:'Tap a card to see its description and competencies.',loading:'Loading data...',err:'Data could not be loaded. Make sure setupDatabase() has been run and the page is opened as a Web App.',
-    verify:'Program text is a draft; replace it with the official text in the Spreadsheet.',contactHint:'Ask us anything about this program.',
+    darkMode:'Switch to Dark Mode',lightMode:'Switch to Light Mode',
+    faculty:'Faculty of Vocational Studies, Universitas Airlangga',
+    heroH:'D-IV Digital Office Management',
+    heroTagline:'Master the digital office. Be job-ready through real practice.',
+    heroS:'For high school and vocational students, parents, and counselors: discover the D-IV Digital Office Management program, built on practice, industry internship, and an applied final project.',
+    cta1:'Explore Curriculum',cta2:'Admission Info',h1:'Min. 60% Practice',h2:'Industry Internship',h3:'Applied Bachelor (S.Tr.Ktr.)',
+    heroFloatTitle:'UNAIR Vocational Curriculum',heroFloatSub:'Min. 60% Practice • S.Tr.Ktr. Degree',
+    heroBuildingTitle:'Faculty of Vocational Studies Building',heroBuildingSub:'Official documentation vokasi.unair.ac.id • Campus B Surabaya',
+    storyTitle:'Student Stories & Project Experiences',
+    storySub:'Student testimonials and hands-on experiences in digital office practice and collaborative projects.',
+    filterAll:'All Stories',filterTestimoni:'Student Testimonials',filterExp:'Learning & Project Experiences',
+    lblTestimoni:'Student Testimonial',lblBelajar:'Learning Experience',lblProject:'Practicum & Project Experience',
+    ill:'Testimonials & Projects',vokasiBadge:'UNAIR Vocational Curriculum',sem:'Semester',sks:'credits',total:'Total credits this semester',journey:'Learning Journey',activityFallback:'Activity',
+    careerHint:'Tap a card to see its description and core competencies.',loading:'Loading data from Spreadsheet...',err:'Data could not be loaded. Make sure the page is opened via the Apps Script Web App URL.',
+    viewDoc:'View Documentation',officialPortal:'Official Portal',
+    campusBadge:'Campus Location & Official Desk',campusTitle:'Campus B, Faculty of Vocational Studies, Universitas Airlangga',openMaps:'Open in Google Maps',
+    addrLabel:'Official Study Program Address',emailPhoneLabel:'Official Email & Telephone',telPrefix:'Tel',
+    waLabel:'Faculty of Vocational Studies UNAIR WhatsApp',waNote:'Chat Only • Working Hours Mon–Fri',waBtn:'Chat on WhatsApp',officialLinksTitle:'Official Universitas Airlangga Portals',
+    contactHint:'Ask us anything about the D-IV Digital Office Management program at UNAIR.',
     fName:'Name',fPhone:'Phone',fSchool:'School',fRole:'I am a',fMsg:'Message',r1:'High school / vocational student',r2:'Parent',r3:'School counselor',r4:'Other',
-    send:'Send message',sending:'Sending...',thanks:'Thank you! We have received your message.',formBad:'Enter your name, a valid email, and a message.',formFail:'Message not sent. Please try again.',
-    footer:'D-IV Digital Office Management - Faculty of Vocational Studies, Universitas Airlangga',disclaimer:'This site is informational. Items labeled "Concept / Illustration" are not official claims. Schedules, fees, and accreditation follow official UNAIR information.'}
+    send:'Send Message',sending:'Sending...',thanks:'Thank you! Your message has been saved to our database.',formBad:'Enter your name, a valid email, and a message.',formFail:'Message not sent. Please try again.',
+    footer:'D-IV Digital Office Management - Faculty of Vocational Studies, Universitas Airlangga',disclaimer:'This site is informational. Admission schedules, tuition fees, and official updates follow Universitas Airlangga official portals.'}
   },
   t(k){return this.T[this.lang][k]||k},
-  f(o,k){const v=o[k+'_'+this.lang];return v!==undefined?v:o[k]},
-  courses(){return this.d.Kurikulum.filter(c=>c.Semester==this.sem)},
+  toggleDark(){
+    this.dark=!this.dark;
+    document.documentElement.classList.toggle('dark',this.dark);
+    try{localStorage.setItem('mpd_theme',this.dark?'dark':'light')}catch(e){}
+  },
+  f(o,k){
+    if(!o)return '';
+    const keys=this.lang==='en'
+      ?[k+'_en',k+'_EN']
+      :[k+'_id',k+'_ID',k+'_in',k+'_IN'];
+    for(const key of keys){
+      if(o[key]!==undefined && String(o[key]).trim()!=='')return o[key];
+    }
+    return o[k]||'';
+  },
+  courseCategory(c){
+    const explicit=this.f(c,'Kategori');
+    if(explicit)return explicit;
+    const title=this.f(c,'Matkul');
+    if(/\(P\)\s*$/i.test(title))return this.lang==='en'?'Practicum':'Praktikum';
+    return this.lang==='en'?'Theory':'Teori';
+  },
+  lines(s){
+    return String(s||'').split(/\||\r?\n/).map(x=>x.trim()).filter(Boolean);
+  },
+  go(id){
+    this.menu=false;
+    if(id==='top'){
+      this.activeNav='';
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    this.activeNav=id;
+    const el=document.getElementById(id);
+    if(!el)return;
+    const y=el.getBoundingClientRect().top+window.pageYOffset-72;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    this.flash=id;
+    clearTimeout(this._ft);
+    this._ft=setTimeout(()=>{this.flash='';},1300);
+  },
+  extractDriveId(u){
+    const m=String(u||'').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=|thumbnail\?id=)([a-zA-Z0-9_-]+)/);
+    return m&&m[1] ? m[1] : '';
+  },
+  normalizeImgUrl(u){
+    const s=String(u||'').trim();
+    if(!s)return '';
+    const id=this.extractDriveId(s);
+    if(id)return 'https://lh3.googleusercontent.com/d/'+id+'=w1600';
+    return s;
+  },
+  isImg(u){
+    const s=String(u||'').trim();
+    return /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(s) || s.includes('googleusercontent.com') || s.includes('drive.google.com') || s.startsWith('data:image/');
+  },
+  heroBuildingPhoto(){
+    return 'https://lh3.googleusercontent.com/d/'+HERO_DRIVE_ID+'=w1600';
+  },
+  handleHeroImgErr(e){
+    const img=e.target;
+    if(!img)return;
+    const step=Number(img.dataset.step||0);
+    if(step===0){
+      img.dataset.step='1';
+      img.src='https://drive.google.com/thumbnail?id='+HERO_DRIVE_ID+'&sz=w1600';
+    }else if(step===1){
+      img.dataset.step='2';
+      img.src='https://drive.google.com/uc?export=view&id='+HERO_DRIVE_ID;
+    }
+  },
+  availableSemesters(){
+    const nums=[...new Set(this.d.Kurikulum.map(c=>Number(String(c.Semester||'').replace(/\D/g,''))).filter(Boolean))].sort((a,b)=>a-b);
+    return nums.length?nums:[1,2,3];
+  },
+  courses(){return this.d.Kurikulum.filter(c=>Number(String(c.Semester||'').replace(/\D/g,''))===Number(this.sem))},
   totalSks(){return this.courses().reduce((a,c)=>a+Number(c.SKS||0),0)},
-  get jy(){return this.d.Aktivitas.filter(a=>a.Tipe=='Journey').sort((a,b)=>a.Urutan-b.Urutan)},
+  activities(){
+    return this.d.Aktivitas.filter(x=>!/journey|perjalanan/i.test(String(x.Tipe||'')));
+  },
+  hasTestimoni(){
+    return this.d.Testimoni.some(x=>Boolean(this.f(x,'Testimoni')));
+  },
+  hasPengalaman(){
+    return this.d.Testimoni.some(x=>Boolean(this.f(x,'Belajar') || this.f(x,'Project')));
+  },
+  storyBadgeLabel(x){
+    if(this.storyFilter==='testimoni')return this.t('filterTestimoni');
+    if(this.storyFilter==='pengalaman')return this.t('filterExp');
+    return this.f(x,'Kategori') || (this.lang==='en'?'Student Story':'Cerita Mahasiswa');
+  },
+  filteredStories(){
+    if(this.storyFilter==='testimoni'){
+      return this.d.Testimoni.filter(x=>Boolean(this.f(x,'Testimoni')));
+    }
+    if(this.storyFilter==='pengalaman'){
+      return this.d.Testimoni.filter(x=>Boolean(this.f(x,'Belajar') || this.f(x,'Project')));
+    }
+    return this.d.Testimoni;
+  },
+  get jy(){return this.d.Aktivitas.filter(a=>/journey|perjalanan/i.test(String(a.Tipe||''))).sort((a,b)=>a.Urutan-b.Urutan)},
+  bindCard3D(){
+    if(window.matchMedia && !window.matchMedia('(hover: hover)').matches)return;
+    document.querySelectorAll('.card-3d').forEach(el=>{
+      if(el.dataset.tiltBound)return;
+      el.dataset.tiltBound='1';
+      el.addEventListener('pointermove',e=>{
+        const r=el.getBoundingClientRect();
+        const x=e.clientX-r.left;
+        const y=e.clientY-r.top;
+        el.style.setProperty('--mx',x+'px');
+        el.style.setProperty('--my',y+'px');
+        const rx=((y/r.height)-0.5)*-5;
+        const ry=((x/r.width)-0.5)*5;
+        el.style.transform=`perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-5px)`;
+      });
+      el.addEventListener('pointerleave',()=>{
+        el.style.transform='';
+      });
+    });
+  },
+  scanReveals(){
+    const els=document.querySelectorAll('.reveal:not(.in)');
+    if(!('IntersectionObserver' in window)){
+      els.forEach(el=>el.classList.add('in'));
+      return;
+    }
+    if(!this._io){
+      this._io=new IntersectionObserver((entries)=>{
+        entries.forEach((en)=>{
+          if(en.isIntersecting){
+            en.target.classList.add('in');
+            this._io.unobserve(en.target);
+          }
+        });
+      },{threshold:0.08,rootMargin:'0px 0px -20px 0px'});
+    }
+    els.forEach((el,i)=>{
+      if(!el.dataset.obs){
+        el.dataset.obs='1';
+        el.style.transitionDelay=Math.min((i%6)*55,280)+'ms';
+        this._io.observe(el);
+      }
+    });
+  },
   init(){
+    try{
+      const saved=localStorage.getItem('mpd_theme');
+      if(saved==='dark'){
+        this.dark=true;
+        document.documentElement.classList.add('dark');
+      }
+    }catch(e){}
+
     this.form.peran=this.t('r1');
     this.$watch('lang',()=>{document.documentElement.lang=this.lang;this.form.peran=this.t('r1')});
-    let w;new MutationObserver(()=>{clearTimeout(w);w=setTimeout(()=>window.lucide&&lucide.createIcons(),60)}).observe(document.body,{childList:true,subtree:true});
+    this.$nextTick(()=>{
+      window.lucide&&lucide.createIcons();
+      this.scanReveals();
+      this.bindCard3D();
+    });
+    let w;
+    new MutationObserver(()=>{
+      clearTimeout(w);
+      w=setTimeout(()=>{
+        window.lucide&&lucide.createIcons();
+        this.scanReveals();
+        this.bindCard3D();
+      },60);
+    }).observe(document.body,{childList:true,subtree:true});
+
+    window.addEventListener('scroll',()=>{
+      const st=window.pageYOffset||document.documentElement.scrollTop;
+      const dh=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+      this.scrollPct=dh>0?Math.min(100,Math.max(0,(st/dh)*100)):0;
+      this.showTop=st>420;
+
+      const pos=st+130;
+      let cur='';
+      for(const id of this.nav){
+        const el=document.getElementById(id);
+        if(el&&el.offsetTop<=pos)cur=id;
+      }
+      this.activeNav=cur;
+    },{passive:true});
+
     if(typeof google==='undefined'||!google.script){this.err=true;this.loading=false;return}
-    google.script.run.withSuccessHandler(r=>{this.d=r;this.loading=false}).withFailureHandler(()=>{this.err=true;this.loading=false}).getAllWebsiteData();
+    google.script.run
+      .withSuccessHandler(r=>{
+        if(!r){this.err=true;this.loading=false;return}
+        this.err=false;
+        this.errMsg='';
+        this.d=Object.assign({Profil:[],Kurikulum:[],Karier:[],Fasilitas:[],Aktivitas:[],Testimoni:[],FAQ:[],Pendaftaran:[]},r);
+        if(this.d.Profil&&this.d.Profil.length){this.tab=this.d.Profil[0].Kunci || 0}
+        const sems=this.availableSemesters();
+        if(sems.length){this.sem=sems[0]}
+        this.loading=false;
+        this.$nextTick(()=>{this.scanReveals();this.bindCard3D()});
+      })
+      .withFailureHandler(e=>{
+        this.err=true;
+        this.errMsg=(e&&e.message)?e.message:String(e||'');
+        this.loading=false;
+      })
+      .getAllWebsiteData();
   },
   send(){
     const f=this.form;this.formErr='';
     if(!f.nama.trim()||!/^\S+@\S+\.\S+$/.test(f.email.trim())||!f.pesan.trim()){this.formErr=this.t('formBad');return}
     this.sending=true;
-    google.script.run.withSuccessHandler(r=>{this.sending=false;if(r&&r.ok){this.sent=true}else{this.formErr=this.t('formFail')}}).withFailureHandler(()=>{this.sending=false;this.formErr=this.t('formFail')}).submitInquiry(Object.assign({},f));
+    google.script.run
+      .withSuccessHandler(r=>{this.sending=false;if(r&&r.ok){this.sent=true}else{this.formErr=this.t('formFail')}})
+      .withFailureHandler(()=>{this.sending=false;this.formErr=this.t('formFail')})
+      .submitInquiry(Object.assign({},f));
   }
 }}
 </script>

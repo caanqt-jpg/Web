@@ -1,121 +1,575 @@
-/** D-IV Manajemen Perkantoran Digital (MPD) - Fakultas Vokasi UNAIR
- *  Jalankan setupDatabase() sekali dari editor, lalu Deploy > Web app. */
-const TZ = 'Asia/Jakarta';
-const CONTENT = ['Profil', 'Kurikulum', 'Karier', 'Fasilitas', 'Aktivitas', 'Testimoni', 'FAQ', 'Pendaftaran'];
-const CAT = { D: ['Kompetensi Dasar', 'Core Foundation'], T: ['Kompetensi Teknis', 'Technical Skills'], P: ['Praktik Industri', 'Industry Practice'], M: ['Manajerial', 'Managerial'] };
+const SPREADSHEET_ID = '1-EfEndZ8sCO-AjKoDms8tmZpmFsWOqjvikAJWS2uX0g';
 
 function doGet() {
-  return HtmlService.createTemplateFromFile('index').evaluate()
-    .setTitle('D-IV Manajemen Perkantoran Digital - UNAIR')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+  return HtmlService.createHtmlOutputFromFile('index')
+    .setTitle('D-IV Manajemen Perkantoran Digital')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
-function seed_() {
-  const kur = [
-    [1, 'D', 'Pengantar Manajemen Perkantoran', 'Introduction to Office Management', 3], [1, 'T', 'Aplikasi Perkantoran Digital', 'Digital Office Applications', 3], [1, 'D', 'Bahasa Inggris Profesional', 'Professional English', 2],
-    [2, 'D', 'Komunikasi Bisnis', 'Business Communication', 3], [2, 'T', 'Kearsipan Digital', 'Digital Records Management', 3], [2, 'T', 'Pengolahan Data Spreadsheet', 'Spreadsheet Data Processing', 3],
-    [3, 'M', 'Administrasi Sumber Daya Manusia', 'Human Resource Administration', 3], [3, 'T', 'Otomasi Alur Kerja', 'Workflow Automation', 3], [3, 'D', 'Etika & Profesionalisme Kerja', 'Work Ethics & Professionalism', 2],
-    [4, 'M', 'Manajemen Kesekretariatan Eksekutif', 'Executive Secretarial Management', 3], [4, 'T', 'Basis Data untuk Administrasi', 'Databases for Administration', 3], [4, 'P', 'Praktikum Kantor Simulasi', 'Mock Office Practicum', 3],
-    [5, 'M', 'Manajemen Acara & Protokol', 'Event & Protocol Management', 3], [5, 'T', 'Analitik & Visualisasi Data Bisnis', 'Business Data Analytics & Visualization', 3], [5, 'P', 'Proyek Digitalisasi Layanan', 'Service Digitalization Project', 3],
-    [6, 'M', 'Manajemen Proyek Perkantoran', 'Office Project Management', 3], [6, 'T', 'Keamanan Informasi Perkantoran', 'Office Information Security', 3], [6, 'P', 'Praktik Kerja Terintegrasi', 'Integrated Work Practice', 4],
-    [7, 'P', 'Magang Industri', 'Industry Internship', 12], [7, 'P', 'Laporan & Presentasi Magang', 'Internship Report & Presentation', 2],
-    [8, 'P', 'Proyek Akhir Terapan', 'Applied Final Project', 6], [8, 'M', 'Kewirausahaan Digital', 'Digital Entrepreneurship', 2]
-  ].map(r => [r[0], r[1], r[2], r[3], r[4], CAT[r[1]][0], CAT[r[1]][1]]);
-
-  return {
-    Profil: { h: ['Kunci', 'Judul_ID', 'Judul_EN', 'Isi_ID', 'Isi_EN'], r: [
-      ['overview', 'Gambaran Umum', 'Overview', 'D-IV Manajemen Perkantoran Digital (MPD) adalah program pendidikan vokasi di Fakultas Vokasi UNAIR yang menyiapkan tenaga profesional administrasi dan manajemen perkantoran berbasis teknologi digital.', 'The D-IV Digital Office Management (MPD) program at UNAIR Faculty of Vocational Studies prepares professionals in technology-driven office administration and management.'],
-      ['visimisi', 'Visi & Misi', 'Vision & Mission', 'Menjadi program studi vokasi yang unggul dalam manajemen perkantoran digital.|Menyelenggarakan pembelajaran berbasis praktik dan kebutuhan industri.|Mengembangkan kemitraan dengan dunia usaha dan dunia industri.', 'To be an excellent vocational program in digital office management.|To deliver practice-based learning aligned with industry needs.|To develop partnerships with business and industry.'],
-      ['tujuan', 'Tujuan Pendidikan', 'Educational Objectives', 'Menghasilkan lulusan yang terampil mengelola administrasi digital.|Membentuk komunikasi profesional dan etika kerja yang kuat.|Menyiapkan lulusan adaptif terhadap perubahan teknologi perkantoran.', 'Produce graduates skilled in digital administration.|Build strong professional communication and work ethics.|Prepare graduates who adapt to changing office technology.'],
-      ['karakter', 'Karakteristik Pendidikan Vokasi', 'Vocational Education Characteristics', 'Pembelajaran dominan praktik: praktikum, studi kasus, proyek, magang industri, dan proyek akhir terapan.|Penguatan kompetensi kerja yang dapat langsung diterapkan.', 'Practice-dominant learning: practicums, case studies, projects, industry internship, and an applied final project.|Strengthening job-ready competencies that apply directly at work.'],
-      ['mengapa', 'Mengapa Memilih D4 MPD UNAIR?', 'Why Choose D4 MPD UNAIR?', 'Belajar di lingkungan perguruan tinggi negeri.|Kurikulum yang memadukan manajemen perkantoran dan teknologi digital.|Pengalaman magang dan proyek nyata sebelum lulus.', 'Study in a public university environment.|A curriculum blending office management and digital technology.|Internship and real projects before graduation.']
-    ] },
-    Kurikulum: { h: ['Semester', 'Kode', 'Matkul_ID', 'Matkul_EN', 'SKS', 'Kategori_ID', 'Kategori_EN'], r: kur },
-    Karier: { h: ['Judul', 'Deskripsi_ID', 'Deskripsi_EN', 'Kompetensi_ID', 'Kompetensi_EN', 'Ikon'], r: [
-      ['Digital Office Manager', 'Mengelola operasional kantor berbasis sistem digital.', 'Manages office operations through digital systems.', 'Manajemen operasional, Koordinasi tim, Sistem digital', 'Operations management, Team coordination, Digital systems', 'briefcase'],
-      ['Office Administration Specialist', 'Menangani administrasi, dokumen, dan layanan internal.', 'Handles administration, documents, and internal services.', 'Administrasi, Kearsipan, Spreadsheet', 'Administration, Records, Spreadsheets', 'clipboard-list'],
-      ['Executive Assistant', 'Mendukung pimpinan: jadwal, korespondensi, dan acara.', 'Supports executives: scheduling, correspondence, and events.', 'Komunikasi, Penjadwalan, Protokol', 'Communication, Scheduling, Protocol', 'user-check'],
-      ['Human Resource Administration', 'Mengelola data dan administrasi kepegawaian.', 'Manages employee data and HR administration.', 'Data pegawai, Dokumentasi, Etika kerja', 'Employee data, Documentation, Work ethics', 'users'],
-      ['Digital Business Support', 'Mendukung proses bisnis dan layanan pelanggan digital.', 'Supports digital business processes and customer service.', 'Layanan digital, Analitik dasar, Otomasi', 'Digital service, Basic analytics, Automation', 'laptop'],
-      ['Digital Records & Archive Specialist', 'Mengelola arsip elektronik dan keamanan dokumen.', 'Manages electronic archives and document security.', 'Arsip digital, Keamanan informasi, Metadata', 'Digital archiving, Information security, Metadata', 'archive'],
-      ['Event & Corporate Communication Coordinator', 'Mengoordinasikan acara dan komunikasi internal organisasi.', 'Coordinates events and internal organizational communication.', 'Manajemen acara, Penulisan bisnis, Relasi', 'Event management, Business writing, Relations', 'megaphone'],
-      ['Office Workflow & Automation Analyst', 'Menganalisis dan mengotomasi alur kerja perkantoran.', 'Analyzes and automates office workflows.', 'Analisis proses, Otomasi, Visualisasi data', 'Process analysis, Automation, Data visualization', 'workflow']
-    ] },
-    Fasilitas: { h: ['Nama_ID', 'Nama_EN', 'Deskripsi_ID', 'Deskripsi_EN', 'Ikon', 'Gambar'], r: [
-      ['Laboratorium Komputer', 'Computer Laboratory', 'Gambaran ruang praktikum aplikasi perkantoran dan data.', 'Concept of a practicum space for office and data applications.', 'monitor', ''],
-      ['Kantor Simulasi', 'Mock Office', 'Gambaran ruang simulasi kerja kesekretariatan dan administrasi.', 'Concept of a work simulation space for secretarial and administration tasks.', 'building-2', ''],
-      ['Ruang Kolaborasi', 'Collaboration Space', 'Gambaran ruang diskusi dan kerja proyek kelompok.', 'Concept of a space for discussion and group projects.', 'messages-square', ''],
-      ['Sumber Belajar Digital', 'Digital Learning Resources', 'Gambaran akses materi dan referensi belajar daring.', 'Concept of access to online learning materials and references.', 'library', '']
-    ] },
-    Aktivitas: { h: ['Tipe', 'Urutan', 'Judul_ID', 'Judul_EN', 'Isi_ID', 'Isi_EN', 'Ikon'], r: [
-      ['Journey', 1, 'Tahun 1: Fondasi', 'Year 1: Foundations', 'Mengenal dunia perkantoran, aplikasi digital, komunikasi, dan etika kerja.', 'Learn office fundamentals, digital tools, communication, and work ethics.', 'sprout'],
-      ['Journey', 2, 'Tahun 2: Penguatan Teknis', 'Year 2: Technical Skills', 'Memperdalam kearsipan, data, otomasi, dan praktikum kantor simulasi.', 'Deepen records, data, automation, and mock office practicum.', 'wrench'],
-      ['Journey', 3, 'Tahun 3: Proyek Terintegrasi', 'Year 3: Integrated Projects', 'Mengerjakan proyek digitalisasi layanan dan praktik kerja terintegrasi.', 'Work on service digitalization projects and integrated work practice.', 'rocket'],
-      ['Journey', 4, 'Magang Industri', 'Industry Internship', 'Bekerja langsung di organisasi mitra dan menyusun laporan magang.', 'Work directly at partner organizations and write an internship report.', 'building'],
-      ['Journey', 5, 'Proyek Akhir Terapan', 'Applied Final Project', 'Menyelesaikan proyek yang menjawab masalah nyata perkantoran.', 'Complete a project that addresses a real office problem.', 'graduation-cap'],
-      ['Kegiatan', 1, 'Seminar & Kunjungan Industri', 'Seminars & Industry Visits', 'Gambaran kegiatan seminar dan kunjungan ke dunia kerja.', 'Concept of seminars and visits to workplaces.', 'mic'],
-      ['Kegiatan', 2, 'Organisasi Mahasiswa', 'Student Organizations', 'Gambaran wadah pengembangan kepemimpinan dan jejaring.', 'Concept of platforms for leadership and networking.', 'flag'],
-      ['Kegiatan', 3, 'Lomba & Proyek Kolaborasi', 'Competitions & Collaboration', 'Gambaran kegiatan lomba dan kolaborasi lintas program.', 'Concept of competitions and cross-program collaboration.', 'trophy']
-    ] },
-    Testimoni: { h: ['Nama', 'Peran_ID', 'Peran_EN', 'Kutipan_ID', 'Kutipan_EN'], r: [
-      ['Mahasiswa A (fiktif)', 'Mahasiswa tahun ke-2', 'Year 2 student', 'Praktikum membuat saya lebih percaya diri memakai aplikasi kantor.', 'Practicums made me more confident using office applications.'],
-      ['Alumni B (fiktif)', 'Alumni', 'Alumnus', 'Magang membantu saya memahami alur kerja organisasi yang sebenarnya.', 'The internship helped me understand how organizations really work.'],
-      ['Orang tua C (fiktif)', 'Orang tua calon mahasiswa', 'Parent of a prospective student', 'Saya suka kurikulum yang jelas arahnya ke dunia kerja.', 'I like that the curriculum clearly points toward the workplace.']
-    ] },
-    FAQ: { h: ['Q_ID', 'Q_EN', 'A_ID', 'A_EN'], r: [
-      ['Apa bedanya D4 dengan S1?', 'How is D4 different from S1?', 'D4 vokasi lebih menekankan praktik dan kompetensi kerja, sedangkan S1 lebih menekankan teori akademik.', 'A vocational D4 emphasizes practice and job competencies, while S1 emphasizes academic theory.'],
-      ['Apakah ada magang?', 'Is there an internship?', 'Ya, kurikulum memuat magang industri dan proyek akhir terapan.', 'Yes, the curriculum includes an industry internship and an applied final project.'],
-      ['Apakah harus jago komputer?', 'Do I need to be a computer expert?', 'Tidak. Kemampuan digital dibangun bertahap sejak semester pertama.', 'No. Digital skills are built step by step from the first semester.'],
-      ['Lulusan bisa bekerja di mana?', 'Where can graduates work?', 'Di berbagai instansi dan perusahaan pada bidang administrasi dan dukungan bisnis.', 'In agencies and companies across administration and business support.'],
-      ['Berapa biaya kuliah?', 'What are the tuition fees?', 'Silakan merujuk ke informasi resmi penerimaan UNAIR karena dapat berubah.', 'Please refer to official UNAIR admissions information, as it may change.']
-    ] },
-    Pendaftaran: { h: ['Urutan', 'Langkah_ID', 'Langkah_EN', 'Detail_ID', 'Detail_EN'], r: [
-      [1, 'Pilih jalur masuk', 'Choose an admission path', 'Cek jalur yang tersedia di kanal resmi penerimaan UNAIR.', 'Check available paths on the official UNAIR admissions channel.'],
-      [2, 'Siapkan berkas', 'Prepare documents', 'Siapkan persyaratan sesuai panduan resmi.', 'Prepare requirements as listed in the official guide.'],
-      [3, 'Daftar & pantau jadwal', 'Register & follow the schedule', 'Jadwal dan biaya mengikuti pengumuman resmi; tidak ditampilkan di sini.', 'Schedules and fees follow official announcements and are not shown here.'],
-      [4, 'Tanya kami', 'Ask us', 'Kirim pertanyaan lewat formulir di bawah.', 'Send questions using the form below.']
-    ] },
-    Pesan_Masuk: { h: ['Timestamp', 'Nama', 'Email', 'Telepon', 'Asal_Sekolah', 'Peran', 'Pesan', 'Status'], r: [] }
-  };
+function getSpreadsheet_() {
+  try {
+    const active = SpreadsheetApp.getActiveSpreadsheet();
+    if (active) return active;
+  } catch (e) {}
+  return SpreadsheetApp.openById(SPREADSHEET_ID);
 }
 
-function setupDatabase() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet(), data = seed_();
-  Object.keys(data).forEach(name => {
-    const sh = ss.getSheetByName(name) || ss.insertSheet(name), d = data[name];
-    if (sh.getLastRow() === 0) {
-      sh.getRange(1, 1, 1, d.h.length).setValues([d.h]).setFontWeight('bold').setBackground('#0B2447').setFontColor('#FFFFFF');
-      if (d.r.length) sh.getRange(2, 1, d.r.length, d.h.length).setValues(d.r);
-      sh.setFrozenRows(1);
+function normalizeKey_(str) {
+  return String(str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function detectLang_(text) {
+  const s = ' ' + String(text || '').toLowerCase().replace(/[^a-z\s]/g, ' ') + ' ';
+  const idWords = [' yang ', ' dan ', ' di ', ' ke ', ' dari ', ' untuk ', ' dengan ', ' pada ', ' dalam ', ' saya ', ' selama ', ' kuliah ', ' mahasiswa ', ' mata ', ' belajar ', ' karena ', ' tidak ', ' juga ', ' dapat ', ' menjadi ', ' sebagai ', ' ini ', ' itu ', ' atau ', ' oleh ', ' akan ', ' lebih ', ' sangat ', ' perkuliahan ', ' menurut ', ' prodi '];
+  const enWords = [' the ', ' and ', ' of ', ' to ', ' in ', ' for ', ' with ', ' on ', ' my ', ' during ', ' as ', ' a ', ' an ', ' that ', ' this ', ' from ', ' by ', ' was ', ' were ', ' have ', ' has ', ' had ', ' through ', ' which ', ' their ', ' our ', ' program ', ' student ', ' experience ', ' projects ', ' skills ', ' university ', ' studies '];
+
+  let idScore = 0;
+  let enScore = 0;
+  idWords.forEach(w => { if (s.includes(w)) idScore++; });
+  enWords.forEach(w => { if (s.includes(w)) enScore++; });
+
+  return enScore > idScore ? 'en' : 'id';
+}
+
+function parseSheet_(sheet) {
+  if (!sheet) return { sheetName: '', headers: [], rows: [] };
+  const values = sheet.getDataRange().getDisplayValues();
+  if (values.length < 2) return { sheetName: sheet.getName(), headers: [], rows: [] };
+
+  let headerIdx = 0;
+  const nonEmpty0 = values[0].filter(v => String(v || '').trim() !== '').length;
+  const nonEmpty1 = values[1] ? values[1].filter(v => String(v || '').trim() !== '').length : 0;
+  if (nonEmpty0 <= 1 && nonEmpty1 >= 2 && values.length >= 3) {
+    headerIdx = 1;
+  }
+
+  const rawHeaders = values[headerIdx].map(h => String(h || '').trim());
+  const normHeaders = rawHeaders.map(h => normalizeKey_(h));
+  const rows = [];
+
+  for (let i = headerIdx + 1; i < values.length; i++) {
+    const row = values[i];
+    if (row.every(cell => String(cell || '').trim() === '')) continue;
+
+    const raw = {};
+    const norm = {};
+    const cells = [];
+
+    for (let c = 0; c < rawHeaders.length; c++) {
+      const val = String(row[c] || '').trim();
+      const rh = rawHeaders[c];
+      const nh = normHeaders[c];
+      if (rh) raw[rh] = val;
+      if (nh && !(nh in norm && norm[nh] !== '')) norm[nh] = val;
+      cells.push({ rawHeader: rh, normHeader: nh, val: val });
     }
-  });
-  const def = ss.getSheetByName('Sheet1') || ss.getSheetByName('Sheet1'.replace('Sheet', 'Lembar'));
-  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
-  return 'Database siap: ' + Object.keys(data).length + ' sheet.';
+    rows.push({ raw, norm, cells });
+  }
+
+  return { sheetName: sheet.getName(), headers: rawHeaders, rows };
+}
+
+function findSheet_(ss, candidates) {
+  const sheets = ss.getSheets();
+  const normCandidates = candidates.map(c => normalizeKey_(c));
+
+  for (let c of normCandidates) {
+    for (let s of sheets) {
+      if (normalizeKey_(s.getName()) === c) return s;
+    }
+  }
+  for (let c of normCandidates) {
+    for (let s of sheets) {
+      const sn = normalizeKey_(s.getName());
+      if (sn && c && (sn.includes(c) || c.includes(sn))) return s;
+    }
+  }
+  return null;
+}
+
+function readSheetSmart_(ss, candidates, excludeSheetNames) {
+  const excluded = new Set((excludeSheetNames || []).filter(Boolean));
+  const sheets = ss.getSheets().filter(s => !excluded.has(s.getName()));
+  const normCandidates = candidates.map(c => normalizeKey_(c));
+  const matched = [];
+  const seen = new Set();
+
+  for (let c of normCandidates) {
+    for (let s of sheets) {
+      const name = s.getName();
+      if (!seen.has(name) && normalizeKey_(name) === c) {
+        seen.add(name);
+        matched.push(s);
+      }
+    }
+  }
+  for (let c of normCandidates) {
+    for (let s of sheets) {
+      const name = s.getName();
+      const sn = normalizeKey_(name);
+      if (!seen.has(name) && sn && c && (sn.includes(c) || c.includes(sn))) {
+        seen.add(name);
+        matched.push(s);
+      }
+    }
+  }
+
+  let fallback = { sheetName: '', headers: [], rows: [] };
+  for (let s of matched) {
+    const parsed = parseSheet_(s);
+    if (parsed.rows.length > 0) return parsed;
+    if (!fallback.sheetName) fallback = parsed;
+  }
+  return fallback;
+}
+
+function pick_(item, aliases) {
+  for (let i = 0; i < aliases.length; i++) {
+    const key = normalizeKey_(aliases[i]);
+    if (key && item.norm[key] !== undefined && item.norm[key] !== '') {
+      return item.norm[key];
+    }
+  }
+  return '';
+}
+
+function textCells_(item, excludeVals) {
+  const excluded = new Set((excludeVals || []).filter(Boolean));
+  return item.cells
+    .map(c => c.val)
+    .filter(v => v && !excluded.has(v) && !/^https?:\/\//i.test(v) && !/^\d+$/.test(v));
+}
+
+function firstUrl_(item) {
+  const hit = item.cells.find(c => /^https?:\/\//i.test(c.val));
+  return hit ? hit.val : '';
+}
+
+function safeSection_(fn, errors, label) {
+  try {
+    return fn();
+  } catch (e) {
+    errors.push(label + ': ' + String(e && e.message ? e.message : e));
+    return [];
+  }
+}
+
+function translateStudentRoleEn_(roleId) {
+  const s = String(roleId || '').trim();
+  if (!s) return '';
+  const m = s.match(/mahasiswa\s+semester\s+(\d+)\s*(.*)/i);
+  if (m) {
+    const sem = m[1];
+    const prodi = /manajemen\s+perkantoran\s+digital/i.test(m[2])
+      ? 'D-IV Digital Office Management'
+      : m[2].trim();
+    return 'Semester ' + sem + ' Student' + (prodi ? ' • ' + prodi : '');
+  }
+  return s;
 }
 
 function getAllWebsiteData() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet(), out = {};
-  CONTENT.forEach(name => {
-    const sh = ss.getSheetByName(name);
-    if (!sh || sh.getLastRow() < 2) { out[name] = []; return; }
-    const v = sh.getDataRange().getValues(), h = v.shift();
-    out[name] = v.filter(r => r.join('') !== '').map(r => h.reduce((o, k, i) => (o[k] = r[i], o), {}));
-  });
-  return out;
+  const ss = getSpreadsheet_();
+  const errors = [];
+
+  const ignoredSheets = ss.getSheets()
+    .map(s => s.getName())
+    .filter(name => /^(pesan_masuk|pesan|kontak|inquiry|contact)$/i.test(normalizeKey_(name)));
+
+  // 1. PROFIL
+  const Profil = safeSection_(() => {
+    const profilData = readSheetSmart_(ss, ['Profil', 'Profile', 'Tentang'], ignoredSheets);
+    return profilData.rows.map((r, idx) => {
+      const tabId = pick_(r, ['Tab_ID', 'Kategori_ID', 'Kategori_IN', 'Kategori', 'Judul_ID']);
+      const tabEn = pick_(r, ['Tab_EN', 'Kategori_EN', 'Judul_EN']) || tabId;
+      const judulId = pick_(r, ['Judul_ID', 'Judul_IN', 'Judul', 'Kategori_ID']) || tabId;
+      const judulEn = pick_(r, ['Judul_EN', 'Judul']) || judulId;
+      const isiId = pick_(r, ['Isi_ID', 'Isi_IN', 'Deskripsi_ID', 'Deskripsi_IN', 'Isi', 'Deskripsi']);
+      const isiEn = pick_(r, ['Isi_EN', 'Deskripsi_EN']) || isiId;
+      const extra = textCells_(r, [tabId, tabEn, judulId, judulEn, isiId, isiEn]);
+
+      return {
+        Kunci: pick_(r, ['Kunci', 'Kategori_ID', 'Tab_ID', 'Judul_ID']) || ('profil_' + idx),
+        Tab_ID: tabId || extra[0] || ('Tab ' + (idx + 1)),
+        Tab_EN: tabEn || extra[1] || tabId || ('Tab ' + (idx + 1)),
+        Judul_ID: judulId || extra[0] || '',
+        Judul_EN: judulEn || extra[1] || judulId || '',
+        Isi_ID: isiId || extra[2] || extra[0] || '',
+        Isi_EN: isiEn || extra[3] || isiId || ''
+      };
+    });
+  }, errors, 'Profil');
+
+  // 2. KURIKULUM
+  const Kurikulum = safeSection_(() => {
+    const kurData = readSheetSmart_(ss, ['Kurikulum', 'Curriculum', 'Mata Kuliah', 'Matkul'], ignoredSheets);
+    return kurData.rows.map((r, idx) => {
+      const mkId = pick_(r, ['Matkul_ID', 'Nama_MK_ID', 'Nama_MK_IN', 'Nama_MK', 'Matkul', 'Course_ID']);
+      const mkEn = pick_(r, ['Matkul_EN', 'Nama_MK_EN', 'Course_EN']) || mkId;
+      const isPrakId = /\(P\)\s*$/i.test(mkId);
+      const isPrakEn = /\(P\)\s*$/i.test(mkEn);
+      const semRaw = pick_(r, ['Semester', 'Sem']);
+      const semNum = Number(String(semRaw).replace(/\D/g, '')) || 1;
+      const sksNum = Number(String(pick_(r, ['SKS', 'Credits'])).replace(/\D/g, '')) || 0;
+
+      return {
+        Matkul_ID: mkId || ('MK_' + idx),
+        Matkul_EN: mkEn,
+        Semester: semNum,
+        SKS: sksNum,
+        Kategori_ID: pick_(r, ['Kategori_ID', 'Kategori_IN', 'Kategori', 'Jenis']) || (isPrakId ? 'Praktikum' : 'Teori'),
+        Kategori_EN: pick_(r, ['Kategori_EN', 'Type']) || (isPrakEn ? 'Practicum' : 'Theory'),
+        Kompetensi_ID: pick_(r, ['Kompetensi_ID', 'Kompetensi_IN', 'Kompetensi', 'Deskripsi_ID']),
+        Kompetensi_EN: pick_(r, ['Kompetensi_EN', 'Competency_EN', 'Deskripsi_EN'])
+      };
+    });
+  }, errors, 'Kurikulum');
+
+  // 3. KARIER
+  const Karier = safeSection_(() => {
+    const karierData = readSheetSmart_(ss, ['Karier', 'Karir', 'Prospek Karier', 'Prospek Kerja', 'Profil Lulusan', 'Career', 'Careers'], ignoredSheets);
+    return karierData.rows.map((r) => {
+      let judulId = pick_(r, ['Judul_ID', 'Judul_IN', 'Profesi_ID', 'Profesi_IN', 'Posisi_ID', 'Posisi_IN', 'Karier_ID', 'Karir_ID', 'Nama_ID', 'Nama_IN', 'Role_ID', 'Judul', 'Profesi', 'Posisi', 'Karier', 'Karir', 'Nama']);
+      let judulEn = pick_(r, ['Judul_EN', 'Profesi_EN', 'Posisi_EN', 'Karier_EN', 'Karir_EN', 'Nama_EN', 'Role_EN', 'Role']);
+      let katId = pick_(r, ['Kategori_ID', 'Kategori_IN', 'Bidang_ID', 'Sektor_ID', 'Kategori', 'Bidang']);
+      let katEn = pick_(r, ['Kategori_EN', 'Bidang_EN', 'Sektor_EN']);
+      let deskId = pick_(r, ['Deskripsi_ID', 'Deskripsi_IN', 'Isi_ID', 'Isi_IN', 'Keterangan_ID', 'Tugas_ID', 'Deskripsi', 'Isi', 'Keterangan']);
+      let deskEn = pick_(r, ['Deskripsi_EN', 'Isi_EN', 'Keterangan_EN', 'Tugas_EN']);
+      let kompId = pick_(r, ['Kompetensi_ID', 'Kompetensi_IN', 'Keahlian_ID', 'Skill_ID', 'Kompetensi', 'Keahlian', 'Skill']);
+      let kompEn = pick_(r, ['Kompetensi_EN', 'Keahlian_EN', 'Skill_EN']);
+
+      const rem = textCells_(r, [judulId, judulEn, katId, katEn, deskId, deskEn, kompId, kompEn]);
+      if (!judulId && rem.length) judulId = rem.shift();
+      if (!judulEn) judulEn = judulId;
+      if (!deskId && rem.length) deskId = rem.shift();
+      if (!deskEn) deskEn = deskId;
+
+      return {
+        Judul: judulId,
+        Judul_ID: judulId,
+        Judul_EN: judulEn,
+        Kategori_ID: katId,
+        Kategori_EN: katEn || katId,
+        Deskripsi_ID: deskId,
+        Deskripsi_EN: deskEn,
+        Kompetensi_ID: kompId,
+        Kompetensi_EN: kompEn || kompId,
+        Ikon: pick_(r, ['Ikon', 'Icon']) || 'briefcase'
+      };
+    });
+  }, errors, 'Karier');
+
+  // 4. FASILITAS
+  const Fasilitas = safeSection_(() => {
+    const fasData = readSheetSmart_(ss, ['Fasilitas', 'Facilities', 'Sarana'], ignoredSheets);
+    return fasData.rows.map((r) => {
+      let namaId = pick_(r, ['Nama_ID', 'Nama_IN', 'Judul_ID', 'Judul_IN', 'Fasilitas_ID', 'Nama', 'Judul', 'Fasilitas']);
+      let namaEn = pick_(r, ['Nama_EN', 'Judul_EN', 'Fasilitas_EN']);
+      let katId = pick_(r, ['Kategori_ID', 'Kategori_IN', 'Jenis_ID', 'Kategori', 'Jenis']);
+      let katEn = pick_(r, ['Kategori_EN', 'Jenis_EN']);
+      let deskId = pick_(r, ['Deskripsi_ID', 'Deskripsi_IN', 'Isi_ID', 'Isi_IN', 'Keterangan_ID', 'Deskripsi', 'Isi', 'Keterangan']);
+      let deskEn = pick_(r, ['Deskripsi_EN', 'Isi_EN', 'Keterangan_EN']);
+
+      const rem = textCells_(r, [namaId, namaEn, katId, katEn, deskId, deskEn]);
+      if (!namaId && rem.length) namaId = rem.shift();
+      if (!namaEn) namaEn = namaId;
+      if (!deskId && rem.length) deskId = rem.shift();
+      if (!deskEn) deskEn = deskId;
+
+      return {
+        Nama_ID: namaId,
+        Nama_EN: namaEn,
+        Kategori_ID: katId,
+        Kategori_EN: katEn || katId,
+        Deskripsi_ID: deskId,
+        Deskripsi_EN: deskEn,
+        Gambar: pick_(r, ['Gambar', 'Foto_URL', 'Foto', 'Image', 'Link', 'URL']) || firstUrl_(r),
+        Ikon: pick_(r, ['Ikon', 'Icon']) || 'building-2'
+      };
+    });
+  }, errors, 'Fasilitas');
+
+  // 5. KEGIATAN / AKTIVITAS & JOURNEY
+  const Aktivitas = safeSection_(() => {
+    const aktData = readSheetSmart_(ss, [
+      'Aktivitas Mahasiswa',
+      'Aktivitas',
+      'Kegiatan Mahasiswa',
+      'Kegiatan',
+      'Activity',
+      'Activities',
+      'Events'
+    ], ignoredSheets);
+    const journeyData = readSheetSmart_(ss, ['Journey', 'Learning Journey', 'Perjalanan Belajar'], ignoredSheets.concat([aktData.sheetName]));
+
+    const mapRow = (r, idx, forceTipe) => {
+      const rawTipe = forceTipe || pick_(r, ['Tipe', 'Type', 'Jenis_Konten']);
+      const isJourney = /journey|perjalanan/i.test(rawTipe);
+      let katId = pick_(r, ['Kategori_ID', 'Kategori_IN', 'Jenis_ID', 'Kategori', 'Jenis', 'Tag']);
+      let katEn = pick_(r, ['Kategori_EN', 'Jenis_EN']);
+      let tglId = pick_(r, ['Tanggal_ID', 'Tanggal_IN', 'Waktu_ID', 'Periode_ID', 'Tanggal', 'Waktu', 'Periode', 'Date']);
+      let tglEn = pick_(r, ['Tanggal_EN', 'Waktu_EN', 'Periode_EN', 'Date_EN']);
+      let judulId = pick_(r, ['Judul_ID', 'Judul_IN', 'Nama_Kegiatan_ID', 'Kegiatan_ID', 'Aktivitas_ID', 'Nama_ID', 'Judul', 'Nama_Kegiatan', 'Kegiatan', 'Aktivitas', 'Nama']);
+      let judulEn = pick_(r, ['Judul_EN', 'Nama_Kegiatan_EN', 'Kegiatan_EN', 'Aktivitas_EN', 'Nama_EN']);
+      let isiId = pick_(r, ['Isi_ID', 'Isi_IN', 'Deskripsi_ID', 'Deskripsi_IN', 'Keterangan_ID', 'Isi', 'Deskripsi', 'Keterangan']);
+      let isiEn = pick_(r, ['Isi_EN', 'Deskripsi_EN', 'Keterangan_EN']);
+
+      const rem = textCells_(r, [rawTipe, katId, katEn, tglId, tglEn, judulId, judulEn, isiId, isiEn]);
+      if (!judulId && rem.length) judulId = rem.shift();
+      if (!judulEn) judulEn = judulId;
+      if (!isiId && rem.length) isiId = rem.shift();
+      if (!isiEn) isiEn = isiId;
+
+      return {
+        Tipe: isJourney ? 'Journey' : 'Kegiatan',
+        Urutan: Number(String(pick_(r, ['Urutan', 'No', 'Nomor', 'Step'])).replace(/\D/g, '')) || (idx + 1),
+        Kategori_ID: katId,
+        Kategori_EN: katEn || katId,
+        Tanggal_ID: tglId,
+        Tanggal_EN: tglEn || tglId,
+        Judul_ID: judulId,
+        Judul_EN: judulEn,
+        Isi_ID: isiId,
+        Isi_EN: isiEn,
+        Dokumentasi: pick_(r, ['Dokumentasi', 'Foto_URL', 'Gambar', 'Foto', 'Image', 'Link', 'URL']) || firstUrl_(r),
+        Ikon: pick_(r, ['Ikon', 'Icon']) || (isJourney ? 'compass' : 'calendar')
+      };
+    };
+
+    const res = aktData.rows.map((r, i) => mapRow(r, i, ''));
+    if (journeyData.rows.length) {
+      res.push(...journeyData.rows.map((r, i) => mapRow(r, i, 'Journey')));
+    }
+    return res;
+  }, errors, 'Aktivitas');
+
+  // 6. FAQ
+  const FAQ = safeSection_(() => {
+    const faqData = readSheetSmart_(ss, ['Pertanyaan yang Sering Diajukan', 'FAQ', 'Tanya Jawab', 'Pertanyaan', 'Questions'], ignoredSheets);
+    return faqData.rows.map((r) => {
+      let qId = pick_(r, ['Q_ID', 'Q_IN', 'Pertanyaan_ID', 'Pertanyaan_IN', 'Soal_ID', 'Question_ID', 'Judul_ID', 'Q', 'Pertanyaan', 'Soal', 'Question']);
+      let qEn = pick_(r, ['Q_EN', 'Pertanyaan_EN', 'Soal_EN', 'Question_EN', 'Judul_EN']);
+      let aId = pick_(r, ['A_ID', 'A_IN', 'Jawaban_ID', 'Jawaban_IN', 'Answer_ID', 'Isi_ID', 'Penjelasan_ID', 'A', 'Jawaban', 'Answer', 'Isi']);
+      let aEn = pick_(r, ['A_EN', 'Jawaban_EN', 'Answer_EN', 'Isi_EN', 'Penjelasan_EN']);
+
+      const rem = textCells_(r, [qId, qEn, aId, aEn]);
+      if (!qId && rem.length) qId = rem.shift();
+      if (!qEn) qEn = qId;
+      if (!aId && rem.length) aId = rem.shift();
+      if (!aEn) aEn = aId;
+
+      return {
+        Q_ID: qId,
+        Q_EN: qEn,
+        A_ID: aId,
+        A_EN: aEn
+      };
+    });
+  }, errors, 'FAQ');
+
+  // 7. PENDAFTARAN
+  const Pendaftaran = safeSection_(() => {
+    const pendData = readSheetSmart_(ss, ['Pendaftaran', 'Info Pendaftaran', 'Alur Pendaftaran', 'Admission', 'Admissions', 'PMB', 'PPMB'], ignoredSheets);
+    return pendData.rows.map((r, idx) => {
+      const urutanRaw = pick_(r, ['Urutan', 'No', 'Nomor', 'Step', 'Tahap_Ke']);
+      const urutan = Number(String(urutanRaw).replace(/\D/g, '')) || (idx + 1);
+
+      let langkahId = pick_(r, ['Langkah_ID', 'Langkah_IN', 'Tahap_ID', 'Tahap_IN', 'Alur_ID', 'Alur_IN', 'Judul_ID', 'Judul_IN', 'Nama_ID', 'Nama_IN', 'Step_ID', 'Stage_ID', 'Langkah', 'Tahap', 'Alur', 'Judul', 'Nama']);
+      let langkahEn = pick_(r, ['Langkah_EN', 'Tahap_EN', 'Alur_EN', 'Judul_EN', 'Nama_EN', 'Step_EN', 'Stage_EN']);
+      let detailId = pick_(r, ['Detail_ID', 'Detail_IN', 'Deskripsi_ID', 'Deskripsi_IN', 'Isi_ID', 'Isi_IN', 'Keterangan_ID', 'Keterangan_IN', 'Penjelasan_ID', 'Penjelasan_IN', 'Detail', 'Deskripsi', 'Isi', 'Keterangan', 'Penjelasan']);
+      let detailEn = pick_(r, ['Detail_EN', 'Deskripsi_EN', 'Isi_EN', 'Keterangan_EN', 'Penjelasan_EN']);
+
+      const rem = textCells_(r, [urutanRaw, langkahId, langkahEn, detailId, detailEn]);
+      if (!langkahId && rem.length) langkahId = rem.shift();
+      if (!langkahEn) langkahEn = langkahId;
+      if (!detailId && rem.length) detailId = rem.shift();
+      if (!detailEn) detailEn = detailId;
+
+      return {
+        Urutan: urutan,
+        Langkah_ID: langkahId,
+        Langkah_EN: langkahEn,
+        Detail_ID: detailId,
+        Detail_EN: detailEn,
+        Link: pick_(r, ['Link', 'URL', 'Tautan', 'Portal', 'Website']) || firstUrl_(r)
+      };
+    });
+  }, errors, 'Pendaftaran');
+
+  // 8. CERITA MAHASISWA: PENGALAMAN BELAJAR, PRAKTIK/PROYEK & TESTIMONI MAHASISWA (IN/ID & EN)
+  const Testimoni = safeSection_(() => {
+    const expData = readSheetSmart_(ss, [
+      'Pengalaman Belajar Mahasiswa',
+      'Pengalaman Belajar',
+      'Pengalaman Mahasiswa',
+      'Cerita Mahasiswa',
+      'Testimoni',
+      'Testimoni Mahasiswa'
+    ], ignoredSheets);
+
+    const extraTestData = readSheetSmart_(ss, [
+      'Testimoni',
+      'Testimoni Mahasiswa',
+      'Testimonial',
+      'Testimonials'
+    ], ignoredSheets.concat([expData.sheetName]));
+
+    const mapStudentRow = (r) => {
+      let nama = pick_(r, [
+        'Nama', 'Nama_Mahasiswa', 'Nama_Alumni', 'Nama_Lengkap', 'Nama_ID', 'Nama_IN',
+        'Penulis', 'Author', 'Mahasiswa', 'Alumni'
+      ]);
+      let peranId = pick_(r, [
+        'Peran_ID', 'Peran_IN', 'Status_ID', 'Status_IN', 'Angkatan_ID', 'Angkatan_IN',
+        'Prodi_ID', 'Prodi_IN', 'Semester_ID', 'Kelas_ID', 'Jabatan_ID', 'Posisi_ID',
+        'Peran', 'Status', 'Angkatan', 'Prodi', 'Semester', 'Kelas', 'Jabatan', 'Posisi'
+      ]);
+      let peranEn = pick_(r, [
+        'Peran_EN', 'Status_EN', 'Angkatan_EN', 'Prodi_EN', 'Semester_EN', 'Kelas_EN', 'Jabatan_EN', 'Posisi_EN'
+      ]);
+      let judulId = pick_(r, [
+        'Judul_Project_ID', 'Judul_Proyek_ID', 'Judul_ID', 'Judul_IN', 'Topik_ID', 'Judul', 'Topik'
+      ]);
+      let judulEn = pick_(r, [
+        'Judul_Project_EN', 'Judul_Proyek_EN', 'Judul_EN', 'Topik_EN'
+      ]);
+      let katId = pick_(r, ['Kategori_ID', 'Kategori_IN', 'Jenis_ID', 'Bidang_ID', 'Kategori', 'Jenis', 'Bidang']);
+      let katEn = pick_(r, ['Kategori_EN', 'Jenis_EN', 'Bidang_EN']);
+      let ketId = pick_(r, [
+        'Keterangan_ID', 'Keterangan_IN', 'Instansi_ID', 'Mitra_ID', 'Perusahaan_ID', 'Waktu_ID', 'Tahun_ID',
+        'Keterangan', 'Instansi', 'Mitra', 'Perusahaan', 'Waktu', 'Tahun'
+      ]);
+      let ketEn = pick_(r, [
+        'Keterangan_EN', 'Instansi_EN', 'Mitra_EN', 'Perusahaan_EN', 'Waktu_EN', 'Tahun_EN'
+      ]);
+
+      let belajarId = pick_(r, [
+        'Pengalaman_Belajar_ID', 'Pengalaman_Belajar_IN', 'Pengalaman_Belajar_Mahasiswa_ID',
+        'Pengalaman_Belajar_Mahasiswa_IN', 'Belajar_ID', 'Belajar_IN',
+        'Learning_Experience_ID', 'Cerita_Belajar_ID'
+      ]);
+      let belajarEn = pick_(r, [
+        'Pengalaman_Belajar_EN', 'Pengalaman_Belajar_Mahasiswa_EN',
+        'Belajar_EN', 'Learning_Experience_EN', 'Cerita_Belajar_EN'
+      ]);
+
+      let projectId = pick_(r, [
+        'Pengalaman_Mengikuti_Praktik_Proyek_ID', 'Pengalaman_Mengikuti_Praktik_Proyek_IN',
+        'Pengalaman_Mengikuti_Project_ID', 'Pengalaman_Mengikuti_Proyek_ID',
+        'Pengalaman_Praktik_Proyek_ID', 'Pengalaman_Project_ID', 'Pengalaman_Proyek_ID',
+        'Project_ID', 'Proyek_ID', 'Project_Experience_ID', 'Cerita_Project_ID'
+      ]);
+      let projectEn = pick_(r, [
+        'Pengalaman_Mengikuti_Praktik_Proyek_EN',
+        'Pengalaman_Mengikuti_Project_EN', 'Pengalaman_Mengikuti_Proyek_EN',
+        'Pengalaman_Praktik_Proyek_EN', 'Pengalaman_Project_EN', 'Pengalaman_Proyek_EN',
+        'Project_EN', 'Proyek_EN', 'Project_Experience_EN', 'Cerita_Project_EN'
+      ]);
+
+      let testimoniId = pick_(r, [
+        'Testimoni_Mahasiswa_IN', 'Testimoni_Mahasiswa_ID', 'Testimoni_IN', 'Testimoni_ID',
+        'Kutipan_ID', 'Kutipan_IN', 'Cerita_ID', 'Cerita_IN', 'Quote_ID', 'Story_ID'
+      ]);
+      let testimoniEn = pick_(r, [
+        'Testimoni_Mahasiswa_EN', 'Testimoni_EN',
+        'Kutipan_EN', 'Cerita_EN', 'Quote_EN', 'Story_EN'
+      ]);
+
+      const mapped = [
+        nama, peranId, peranEn, judulId, judulEn, katId, katEn, ketId, ketEn,
+        belajarId, belajarEn, projectId, projectEn, testimoniId, testimoniEn
+      ];
+      const rem = textCells_(r, mapped);
+      if (!nama && rem.length) nama = rem.shift();
+      if (!peranId && rem.length) peranId = rem.shift();
+
+      const remId = [];
+      const remEn = [];
+      rem.forEach(txt => {
+        if (detectLang_(txt) === 'en') remEn.push(txt);
+        else remId.push(txt);
+      });
+
+      if (!belajarId && remId.length) belajarId = remId.shift();
+      if (!projectId && remId.length) projectId = remId.shift();
+      if (!testimoniId && remId.length) testimoniId = remId.shift();
+
+      if (!belajarEn && remEn.length) belajarEn = remEn.shift();
+      if (!projectEn && remEn.length) projectEn = remEn.shift();
+      if (!testimoniEn && remEn.length) testimoniEn = remEn.shift();
+
+      const hasAnyEn = Boolean(belajarEn || projectEn || testimoniEn);
+      const finalBelajarEn = hasAnyEn ? belajarEn : belajarId;
+      const finalProjectEn = hasAnyEn ? projectEn : projectId;
+      const finalTestimoniEn = hasAnyEn ? testimoniEn : testimoniId;
+
+      if (!peranEn) peranEn = translateStudentRoleEn_(peranId);
+      if (!judulEn) judulEn = judulId;
+
+      return {
+        Kategori_ID: katId || 'Cerita Mahasiswa',
+        Kategori_EN: katEn || 'Student Story',
+        Judul_ID: judulId,
+        Judul_EN: judulEn,
+        Nama: nama,
+        Peran_ID: peranId,
+        Peran_EN: peranEn,
+        Keterangan_ID: ketId,
+        Keterangan_EN: ketEn || ketId,
+        Belajar_ID: belajarId,
+        Belajar_EN: finalBelajarEn,
+        Project_ID: projectId,
+        Project_EN: finalProjectEn,
+        Testimoni_ID: testimoniId,
+        Testimoni_EN: finalTestimoniEn,
+        Dokumentasi: pick_(r, ['Dokumentasi', 'Foto_URL', 'Foto', 'Gambar', 'Image', 'Link', 'URL']) || firstUrl_(r)
+      };
+    };
+
+    const out = [];
+    expData.rows.forEach(r => out.push(mapStudentRow(r)));
+    extraTestData.rows.forEach(r => out.push(mapStudentRow(r)));
+    return out;
+  }, errors, 'Testimoni');
+
+  return {
+    Profil,
+    Kurikulum,
+    Karier,
+    Fasilitas,
+    Aktivitas,
+    Testimoni,
+    FAQ,
+    Pendaftaran,
+    _sheets: ss.getSheets().map(s => s.getName()),
+    _errors: errors
+  };
 }
 
-function safe_(v, max) {
-  v = String(v == null ? '' : v).trim().slice(0, max || 1000);
-  return /^[=+\-@]/.test(v) ? "'" + v : v;
-}
-
-function submitInquiry(f) {
-  f = f || {};
-  if (!safe_(f.nama) || !/^\S+@\S+\.\S+$/.test(safe_(f.email)) || !safe_(f.pesan)) return { ok: false, error: 'invalid' };
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Pesan_Masuk');
-  if (!sh) return { ok: false, error: 'setup' };
-  sh.appendRow([Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'), safe_(f.nama, 120), safe_(f.email, 120), safe_(f.telepon, 30), safe_(f.asal, 120), safe_(f.peran, 40), safe_(f.pesan, 2000), 'Baru']);
-  return { ok: true };
+function submitInquiry(payload) {
+  try {
+    const ss = getSpreadsheet_();
+    let sheet = findSheet_(ss, ['Pesan_Masuk', 'Pesan', 'Kontak', 'Inquiry', 'Contact']);
+    if (!sheet) {
+      sheet = ss.insertSheet('Pesan_Masuk');
+      sheet.appendRow(['Timestamp', 'Nama', 'Email', 'Telepon', 'Asal_Sekolah', 'Peran', 'Pesan']);
+    }
+    const ts = Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss');
+    sheet.appendRow([
+      ts,
+      String(payload.nama || '').trim(),
+      String(payload.email || '').trim(),
+      String(payload.telepon || '').trim(),
+      String(payload.asal || '').trim(),
+      String(payload.peran || '').trim(),
+      String(payload.pesan || '').trim()
+    ]);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
 }
